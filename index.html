@@ -26,7 +26,19 @@
 {"@context":"https://schema.org","@type":"SportsTeam","name":"UC Santa Cruz Rugby","alternateName":"UCSC RFC","sport":"Rugby union","foundingDate":"1967","url":"https://arthur1421.github.io/UCSC-Rugby/","logo":"https://arthur1421.github.io/UCSC-Rugby/assets/optimized/ucsc-rfc-crest-192.png","sameAs":["https://www.instagram.com/ucscmensrugby/","https://www.instagram.com/ucscwomensrugby/","https://www.facebook.com/groups/130515466974152/","https://www.facebook.com/groups/22906861513/","https://www.linkedin.com/groups/13381035/"]}
 </script>
 <link rel="preload" as="image" type="image/webp" href="res/optimized/dsc09009-1600.webp" imagesrcset="res/optimized/dsc09009-960.webp 960w, res/optimized/dsc09009-1600.webp 1600w" imagesizes="100vw">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+// Browsers block the site's scripts and data on file:// pages. Explain how to preview instead.
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    var note = document.createElement('div');
+    note.className = 'sample-notice';
+    note.setAttribute('role', 'alert');
+    note.innerHTML = '<div class="container"><p><strong>This page is open as a file, so the schedule, roster, and photos can\u2019t load.</strong> Preview the site through a local server instead: in the project folder run <code>python3 -m http.server 8000</code>, then open <a href="http://localhost:8000/">http://localhost:8000</a>.</p></div>';
+    document.body.insertBefore(note, document.body.firstChild);
+  });
+}
+</script>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/home.js"></script>
 </head>

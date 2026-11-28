@@ -23,7 +23,19 @@
 <link rel="stylesheet" href="styles/UCSCstyle.css">
 <link rel="stylesheet" href="styles/site-extras.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+// Browsers block the site's scripts and data on file:// pages. Explain how to preview instead.
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    var note = document.createElement('div');
+    note.className = 'sample-notice';
+    note.setAttribute('role', 'alert');
+    note.innerHTML = '<div class="container"><p><strong>This page is open as a file, so the schedule, roster, and photos can\u2019t load.</strong> Preview the site through a local server instead: in the project folder run <code>python3 -m http.server 8000</code>, then open <a href="http://localhost:8000/">http://localhost:8000</a>.</p></div>';
+    document.body.insertBefore(note, document.body.firstChild);
+  });
+}
+</script>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/donate.js"></script>
 </head>

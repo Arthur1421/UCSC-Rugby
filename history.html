@@ -23,7 +23,19 @@
 <link rel="stylesheet" href="styles/UCSCstyle.css">
 <link rel="stylesheet" href="styles/site-extras.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+// Browsers block the site's scripts and data on file:// pages. Explain how to preview instead.
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    var note = document.createElement('div');
+    note.className = 'sample-notice';
+    note.setAttribute('role', 'alert');
+    note.innerHTML = '<div class="container"><p><strong>This page is open as a file, so the schedule, roster, and photos can\u2019t load.</strong> Preview the site through a local server instead: in the project folder run <code>python3 -m http.server 8000</code>, then open <a href="http://localhost:8000/">http://localhost:8000</a>.</p></div>';
+    document.body.insertBefore(note, document.body.firstChild);
+  });
+}
+</script>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/history.js"></script>
 </head>
