@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UCSC Rugby Site Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: blue brand band, a wide swimlane diagram (team → VS Code + Claude Code → GitHub), then numbered steps, folder rules, and a copyable prompt.
+   Tokens follow styles/UCSCstyle.css: UCSC blue and gold, Roboto, generous white space, 4px radius. */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f7f9;
+  --surface: #ffffff;
+  --line: #dde3e9;
+  --text: #2b3137;
+  --muted: #5d6872;
+  --heading: #003c6c;
+  --link: #006aad;
+  --band: #003c6c;
+  --band-text: #ffffff;
+  --gold: #fdc700;
+  --navy: #003c6c;
+  --zone: #f5f7f9;
+  --zone-line: #dde3e9;
+  --arrow: #003c6c;
+  --chip-bg: #003c6c;
+  --chip-fg: #fdc700;
+  --code-bg: #f5f7f9;
+  --focus: #13a5dc;
+
+  --font: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-h3: 1.375rem;
+  --fs-h2: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --fs-h1: clamp(2.125rem, 1.6rem + 2.4vw, 3.25rem);
+  --radius: 4px;
+  --max: 72rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071726; --bg-alt: #0c2136; --surface: #10283f; --line: #21405c;
+    --text: #dde6ee; --muted: #a3b3c2; --heading: #ffffff; --link: #6cc7ef;
+    --zone: #0c2136; --zone-line: #1c3a56; --arrow: #fdc700;
+    --chip-bg: #fdc700; --chip-fg: #003c6c; --code-bg: #0c2136;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #071726; --bg-alt: #0c2136; --surface: #10283f; --line: #21405c;
+  --text: #dde6ee; --muted: #a3b3c2; --heading: #ffffff; --link: #6cc7ef;
+  --zone: #0c2136; --zone-line: #1c3a56; --arrow: #fdc700;
+  --chip-bg: #fdc700; --chip-fg: #003c6c; --code-bg: #0c2136;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 48rem) {
+  .wrap {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 700; color: var(--heading); text-wrap: balance; }
+p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+
+/* Header band */
+.band {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.75rem);
+  padding-bottom: 2.75rem;
+  background: var(--band);
+  color: var(--band-text);
+  border-bottom: 4px solid var(--gold);
+}
+.band .wrap { display: grid; gap: 1rem; }
+.eyebrow {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.band h1 { color: #ffffff; font-size: var(--fs-h1); max-width: 20ch; }
+.band p { font-size: var(--fs-lg); max-width: 60ch; color: #e3ecf4; }
+.band .repo { font-size: var(--fs-sm); color: #c9d8e6; }
+.band .repo a { color: var(--gold); }
+
+/* Sections */
+main { display: grid; gap: 0; }
+.section { padding-block: 3.5rem; }
+.section--alt { background: var(--bg-alt); }
+.section-head { display: grid; gap: 0.75rem; margin-bottom: 2rem; }
+.accent-bar { display: block; width: 4rem; height: 4px; background: var(--gold); }
+.section-head h2 { font-size: var(--fs-h2); }
+
+/* Diagram */
+.diagram {
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.75rem;
+}
+.diagram svg { display: block; width: 100%; min-width: 920px; height: auto; }
+.diagram-note { margin-top: 0.75rem; font-size: var(--fs-sm); color: var(--muted); }
+@media (min-width: 61rem) { .diagram-note .narrow-only { display: none; } }
+
+.d-zone { fill: var(--zone); stroke: var(--zone-line); }
+.d-zlabel { fill: var(--muted); font: 700 12px var(--font); letter-spacing: 0.08em; }
+.d-node { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.d-title { fill: var(--heading); font: 700 16px var(--font); }
+.d-text { fill: var(--text); font: 400 13.5px var(--font); }
+.d-mono { font-family: var(--mono); font-size: 12.5px; }
+.d-strong { font-weight: 700; }
+.d-chip { fill: var(--chip-bg); }
+.d-chipnum { fill: var(--chip-fg); font: 700 13px var(--font); }
+.d-arrow { fill: none; stroke: var(--arrow); stroke-width: 2; }
+.d-loop { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.d-link { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 3 4; }
+.d-group { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 6 5; }
+.d-ah { fill: var(--arrow); }
+.d-ahm { fill: var(--muted); }
+.d-small { fill: var(--muted); font: 500 12.5px var(--font); }
+.d-bullet { fill: var(--gold); }
+.d-folder { fill: var(--surface); stroke: var(--heading); stroke-width: 1.5; }
+.d-tab { fill: var(--gold); }
+/* Fixed brand swatches: same in both themes */
+.d-gold { fill: #fdc700; stroke: #d9aa00; stroke-width: 1.5; }
+.d-on-gold { fill: #003c6c; }
+.d-blue { fill: #003c6c; stroke: #fdc700; stroke-width: 2; }
+.d-on-blue { fill: #ffffff; }
+.d-on-blue-title { fill: #fdc700; }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.step {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 17rem);
+  gap: 1rem 1.5rem;
+  align-items: start;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.step-num {
+  display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.step-body { display: grid; gap: 0.625rem; min-width: 0; }
+.step-body h3 { font-size: var(--fs-h3); }
+.where { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; }
+.step-body ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.25rem; }
+.step-body li { max-width: 68ch; }
+.step-body li::marker { color: var(--heading); }
+.step-out {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--bg-alt);
+  border-left: 4px solid var(--gold);
+  font-size: var(--fs-sm);
+  display: grid; gap: 0.375rem;
+}
+.step-out .label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.step-out a { overflow-wrap: anywhere; }
+@media (max-width: 52rem) {
+  .step { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .step-out { grid-column: 2; }
+}
+@media (max-width: 30rem) {
+  .step { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+  .step-out { grid-column: auto; }
+}
+
+/* Folder table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: var(--fs-sm); background: var(--surface); }
+th, td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { background: var(--navy); color: #ffffff; font-weight: 700; }
+tbody tr:nth-child(even) { background: var(--bg-alt); }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { white-space: nowrap; font-family: var(--mono); font-weight: 700; color: var(--heading); }
+
+/* Prompt */
+.prompt-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--code-bg); }
+.prompt-bar {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
+  padding: 0.625rem 0.75rem 0.625rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm); color: var(--muted);
+}
+.prompt-bar code { color: var(--heading); }
+.button {
+  font: 700 var(--fs-sm) var(--font);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #ffffff;
+  cursor: pointer;
+}
+.button:hover { background: #006aad; border-color: #006aad; }
+pre {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hint { margin-top: 1rem; font-size: var(--fs-sm); color: var(--muted); }
+
+footer.site-foot {
+  padding-block: 2rem;
+  background: var(--band);
+  border-top: 4px solid var(--gold);
+  color: #dbe6f0;
+  font-size: var(--fs-sm);
+}
+footer.site-foot a { color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <span class="eyebrow">UCSC Rugby · Website team</span>
+    <h1>From team ideas to a live website</h1>
+    <p>How the team plans the pages, turns the plan into one detailed prompt, builds with Claude Code in VS Code, and publishes from GitHub.</p>
+    <span class="repo">Repository: <a href="https://github.com/Arthur1421/UCSC-Rugby">github.com/Arthur1421/UCSC-Rugby</a> · Stylesheet: <code>styles/UCSCstyle.css</code></span>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <h2>The workflow at a glance</h2>
+        <p>Work moves left to right, from the team to Claude Code in VS Code to GitHub. Photos and university assets go into the repository as the work goes on. Each time the live site is reviewed, the next round of planning starts.</p>
+      </div>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 1200 544" role="img" aria-labelledby="d-title d-desc">
+          <title id="d-title">UCSC Rugby website workflow</title>
+          <desc id="d-desc">Five steps. 1, the team meets to plan the goal and pages. 2, the notes become a detailed build prompt. 3, Claude Code in VS Code builds the pages using styles/UCSCstyle.css, photos from res, and university assets from assets. 4, changes sync with the GitHub repository Arthur1421/UCSC-Rugby. 5, GitHub Pages publishes the site at arthur1421.github.io/UCSC-Rugby. Reviewing the live site starts the next round of planning.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+              <path class="d-ah" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+            <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path class="d-ahm" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+          </defs>
+
+          <!-- Lanes -->
+          <rect class="d-zone" x="16" y="16" width="220" height="512" rx="8"/>
+          <rect class="d-zone" x="252" y="16" width="460" height="512" rx="8"/>
+          <rect class="d-zone" x="728" y="16" width="456" height="512" rx="8"/>
+          <text class="d-zlabel" x="36" y="46">THE TEAM</text>
+          <text class="d-zlabel" x="272" y="46">VS CODE + CLAUDE CODE</text>
+          <text class="d-zlabel" x="748" y="46">GITHUB</text>
+
+          <!-- Feedback loop -->
+          <path class="d-loop" d="M1069 120 V82 H126 V114" marker-end="url(#ahm)"/>
+          <text class="d-small" x="600" y="74" text-anchor="middle">Review the live site, then plan the next round</text>
+
+          <!-- 1 Ideation (gold) -->
+          <rect class="d-gold" x="36" y="120" width="180" height="150" rx="6"/>
+          <circle cx="58" cy="146" r="13" fill="#003c6c"/>
+          <text x="58" y="151" text-anchor="middle" fill="#fdc700" style="font:700 13px var(--font)">1</text>
+          <text class="d-title d-on-gold" x="80" y="151">Ideation</text>
+          <text class="d-text d-on-gold" x="52" y="186">Agree on the goal</text>
+          <text class="d-text d-on-gold" x="52" y="206">Choose the pages</text>
+          <text class="d-text d-on-gold" x="52" y="226">Decide who supplies</text>
+          <text class="d-text d-on-gold" x="52" y="246">photos and text</text>
+
+          <!-- 2 Prompt -->
+          <rect class="d-node" x="272" y="120" width="190" height="150" rx="6"/>
+          <circle class="d-chip" cx="294" cy="146" r="13"/>
+          <text class="d-chipnum" x="294" y="151" text-anchor="middle">2</text>
+          <text class="d-title" x="316" y="151">Build prompt</text>
+          <text class="d-text" x="288" y="186">Turn notes into a</text>
+          <text class="d-text" x="288" y="206">detailed brief: pages,</text>
+          <text class="d-text" x="288" y="226">content, style rules</text>
+          <text class="d-text" x="288" y="246">and image sources</text>
+
+          <!-- 3 Build -->
+          <rect class="d-node" x="502" y="120" width="190" height="150" rx="6"/>
+          <circle class="d-chip" cx="524" cy="146" r="13"/>
+          <text class="d-chipnum" x="524" y="151" text-anchor="middle">3</text>
+          <text class="d-title" x="546" y="151">Build pages</text>
+          <text class="d-text" x="518" y="186">Claude writes the HTML</text>
+          <text class="d-text" x="518" y="206">styled by UCSCstyle.css</text>
+          <text class="d-text" x="518" y="226">Preview in the browser</text>
+          <text class="d-text" x="518" y="246">and refine page by page</text>
+
+          <!-- 4 Repo -->
+          <rect class="d-node" x="748" y="120" width="190" height="150" rx="6"/>
+          <circle class="d-chip" cx="770" cy="146" r="13"/>
+          <text class="d-chipnum" x="770" y="151" text-anchor="middle">4</text>
+          <text class="d-title" x="792" y="151">Repository</text>
+          <text class="d-text d-mono" x="764" y="186">Arthur1421/UCSC-Rugby</text>
+          <text class="d-text" x="764" y="206">Branch: main</text>
+          <text class="d-text" x="764" y="226">Pull before you start,</text>
+          <text class="d-text" x="764" y="246">push when you finish</text>
+
+          <!-- 5 Live site (blue) -->
+          <rect class="d-blue" x="974" y="120" width="190" height="150" rx="6"/>
+          <circle cx="996" cy="146" r="13" fill="#fdc700"/>
+          <text x="996" y="151" text-anchor="middle" fill="#003c6c" style="font:700 13px var(--font)">5</text>
+          <text class="d-title d-on-blue-title" x="1018" y="151">Live website</text>
+          <text class="d-text d-on-blue" x="990" y="186">Served by GitHub Pages</text>
+          <text class="d-text d-mono d-on-blue" x="990" y="210">arthur1421.github.io</text>
+          <text class="d-text d-mono d-on-blue" x="990" y="228">/UCSC-Rugby/</text>
+          <text class="d-text d-on-blue" x="990" y="252">Share this link</text>
+
+          <!-- Main flow arrows -->
+          <path class="d-arrow" d="M216 195 H270" marker-end="url(#ah)"/>
+          <path class="d-arrow" d="M462 195 H500" marker-end="url(#ah)"/>
+          <path class="d-arrow" d="M694 195 H746" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <path class="d-arrow" d="M938 195 H972" marker-end="url(#ah)"/>
+          <text class="d-small" x="720" y="294" text-anchor="middle">push / pull</text>
+          <text class="d-small" x="956" y="294" text-anchor="middle">auto-deploy</text>
+
+          <!-- Example pages under ideation -->
+          <path class="d-link" d="M126 270 V300"/>
+          <rect class="d-node" x="36" y="300" width="180" height="190" rx="6"/>
+          <text class="d-title" x="52" y="327" style="font-size:14px">Example pages</text>
+          <rect class="d-bullet" x="52" y="345" width="6" height="6"/><text class="d-text" x="66" y="354">Home</text>
+          <rect class="d-bullet" x="52" y="365" width="6" height="6"/><text class="d-text" x="66" y="374">Schedule and results</text>
+          <rect class="d-bullet" x="52" y="385" width="6" height="6"/><text class="d-text" x="66" y="394">Roster</text>
+          <rect class="d-bullet" x="52" y="405" width="6" height="6"/><text class="d-text" x="66" y="414">News</text>
+          <rect class="d-bullet" x="52" y="425" width="6" height="6"/><text class="d-text" x="66" y="434">Join the team</text>
+          <rect class="d-bullet" x="52" y="445" width="6" height="6"/><text class="d-text" x="66" y="454">Support us</text>
+          <rect class="d-bullet" x="52" y="465" width="6" height="6"/><text class="d-text" x="66" y="474">Contact</text>
+
+          <!-- Team adds files -->
+          <path class="d-arrow" d="M216 420 H270" marker-end="url(#ah)"/>
+          <text class="d-small" x="244" y="410" text-anchor="middle">add</text>
+          <text class="d-small" x="244" y="440" text-anchor="middle">files</text>
+
+          <!-- Repository folders -->
+          <rect class="d-group" x="272" y="330" width="420" height="160" rx="6"/>
+          <text class="d-small" x="288" y="354" style="font-weight:700">Repository folders</text>
+
+          <rect class="d-tab" x="288" y="366" width="46" height="14" rx="3"/>
+          <rect class="d-folder" x="288" y="374" width="120" height="90" rx="4"/>
+          <text class="d-text d-mono d-strong" x="302" y="400" style="fill:var(--heading)">styles/</text>
+          <text class="d-text d-mono" x="302" y="422" style="font-size:11.5px">UCSCstyle.css</text>
+          <text class="d-text" x="302" y="442">Brand rules</text>
+
+          <rect class="d-tab" x="422" y="366" width="46" height="14" rx="3"/>
+          <rect class="d-folder" x="422" y="374" width="120" height="90" rx="4"/>
+          <text class="d-text d-mono d-strong" x="436" y="400" style="fill:var(--heading)">res/</text>
+          <text class="d-text" x="436" y="422">Team photos,</text>
+          <text class="d-text" x="436" y="442">match images</text>
+
+          <rect class="d-tab" x="556" y="366" width="46" height="14" rx="3"/>
+          <rect class="d-folder" x="556" y="374" width="120" height="90" rx="4"/>
+          <text class="d-text d-mono d-strong" x="570" y="400" style="fill:var(--heading)">assets/</text>
+          <text class="d-text" x="570" y="422">UC Santa Cruz</text>
+          <text class="d-text" x="570" y="442">logos and marks</text>
+
+          <path class="d-arrow" d="M597 330 V276" marker-end="url(#ah)"/>
+          <text class="d-small" x="607" y="308">Claude reads</text>
+          <text class="d-small" x="482" y="514" text-anchor="middle">The team adds files here as the site grows</text>
+
+          <!-- Pages setup -->
+          <path class="d-link" d="M1069 270 V330"/>
+          <rect class="d-node" x="748" y="330" width="416" height="112" rx="6"/>
+          <text class="d-title" x="764" y="356" style="font-size:15px">One-time setup</text>
+          <text class="d-text" x="764" y="382">Settings → Pages → Deploy from a branch</text>
+          <text class="d-text" x="764" y="402">Branch: main · Folder: / (root)</text>
+          <text class="d-text" x="764" y="422">Each push to main republishes the site</text>
+          <text class="d-small" x="764" y="474">On a free GitHub plan, Pages needs a public repository.</text>
+        </svg>
+      </figure>
+      <p class="diagram-note"><span class="narrow-only">Scroll sideways to see the whole diagram. </span>Gold marks where people decide and blue marks what the public sees.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <h2>Step by step</h2>
+        <p>Each step produces something the next step uses. Don't skip the first two: a vague plan gives you a vague website.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Ideation</h3>
+            <span class="where">People · In a room or a call</span>
+            <p>The website group meets with captains and coaches. Start with what the site must achieve, then work back to the pages that achieve it.</p>
+            <ul>
+              <li>Who visits: recruits, current players, families, alumni, and sponsors</li>
+              <li>What each visitor must find in under a minute</li>
+              <li>Which pages do that, and what goes on each one</li>
+              <li>Who supplies photos, results, the roster, and logos</li>
+            </ul>
+          </div>
+          <div class="step-out">
+            <span class="label">Output</span>
+            <span>A page list with one sentence of purpose per page and a named owner for each piece of content.</span>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Write the build prompt</h3>
+            <span class="where">People, with Claude's help · VS Code</span>
+            <p>Write the decisions down as one detailed prompt. The more specific it is, the less back-and-forth later. Save it in the repository, for example as <code>prompts/build-prompt.md</code>, so everyone builds from the same brief.</p>
+            <ul>
+              <li>Every page, its sections, and the real content for each</li>
+              <li>Which stylesheet classes to use, and the brand's editorial rules</li>
+              <li>Where images come from (<code>res/</code> and <code>assets/</code>)</li>
+            </ul>
+          </div>
+          <div class="step-out">
+            <span class="label">Output</span>
+            <span>A versioned brief that Claude can follow. Start from the <a href="#prompt">prompt starter</a> below.</span>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Build the pages</h3>
+            <span class="where">Claude Code in VS Code</span>
+            <p>Open the cloned repository folder in VS Code and start Claude Code. Ask it to read the brief and <code>styles/UCSCstyle.css</code> before writing anything. Claude creates the HTML pages. You open them in a browser, check them on desktop and phone, and ask for changes one page at a time.</p>
+            <ul>
+              <li>Build the shared header, navigation, and footer first</li>
+              <li>Keep all styling in the shared stylesheet, not inside pages</li>
+              <li>Drop new photos into <code>res/</code> and logos into <code>assets/</code> as they arrive, then ask Claude to use them</li>
+            </ul>
+          </div>
+          <div class="step-out">
+            <span class="label">Output</span>
+            <span>Working HTML pages in the repository folder, all using the one stylesheet.</span>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div class="step-body">
+            <h3>Sync with GitHub</h3>
+            <span class="where">VS Code ↔ GitHub</span>
+            <p>The GitHub repository is the single source of truth. Pull before you start, and commit and push when you finish. Ask Claude to “pull the latest changes” or “commit and push my work”, or use the Source Control panel in VS Code.</p>
+            <ul>
+              <li>One person per page at a time avoids merge conflicts</li>
+              <li>Commit messages say what changed, such as “Add roster page”</li>
+            </ul>
+          </div>
+          <div class="step-out">
+            <span class="label">Output</span>
+            <span>Every change saved on the <code>main</code> branch of <a href="https://github.com/Arthur1421/UCSC-Rugby">Arthur1421/UCSC-Rugby</a>.</span>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div class="step-body">
+            <h3>Publish with GitHub Pages</h3>
+            <span class="where">GitHub · Set up once</span>
+            <p>GitHub Pages turns the repository into a website. The repository owner turns it on once. After that, every push to <code>main</code> updates the live site within a minute or two.</p>
+            <ul>
+              <li>Settings → Pages → Build and deployment → Deploy from a branch</li>
+              <li>Branch: <code>main</code>, folder: <code>/ (root)</code></li>
+              <li>Use relative links (<code>roster.html</code>, not <code>/roster.html</code>), because the site lives under <code>/UCSC-Rugby/</code></li>
+            </ul>
+          </div>
+          <div class="step-out">
+            <span class="label">Output</span>
+            <span>The live site, once Pages is on: <a href="https://arthur1421.github.io/UCSC-Rugby/">arthur1421.github.io/UCSC-Rugby</a></span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <h2>Where files go</h2>
+        <p>Claude can only use files that are in the repository. Put them in the right folder with a clear name, and say in your request which file to use.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Folder</th><th scope="col">What goes in</th><th scope="col">Rules</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>styles/</td><td><code>UCSCstyle.css</code>, the brand stylesheet</td><td>Every page links to it. Change it only to add a missing component, at the end of the file.</td></tr>
+            <tr><td>res/</td><td>Photos: matches, training, team, and events</td><td>Lowercase names with hyphens, such as <code>2026-10-12-home-match.jpg</code>. At most about 2,000 pixels wide and under 500 KB.</td></tr>
+            <tr><td>assets/</td><td>UC Santa Cruz logos, wordmarks, and the team crest</td><td>Official files only, SVG preferred. Never stretch, recolor, or crop them.</td></tr>
+            <tr><td>prompts/</td><td>The build brief from step 2</td><td>Update it when the plan changes, so the brief and the site agree.</td></tr>
+            <tr><td>(root)</td><td><code>index.html</code> and the other pages</td><td>One file per page, lowercase names. <code>index.html</code> is the home page.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="prompt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <h2>Prompt starter</h2>
+        <p>Copy this after the ideation meeting, replace the bracketed parts with your decisions, and save it as <code>prompts/build-prompt.md</code>. Then tell Claude: “Read prompts/build-prompt.md and build the site.”</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-bar">
+          <span><code>prompts/build-prompt.md</code></span>
+          <button class="button" id="copy-prompt" type="button">Copy prompt</button>
+        </div>
+<pre id="prompt-text">You are building the UCSC Rugby website in this repository.
+
+GOAL
+- [What the site must achieve, e.g. recruit new players, keep fans and families informed, attract sponsors]
+
+AUDIENCE
+- [Prospective players, current players, families, alumni, sponsors]
+
+PAGES (one HTML file each, at the repository root)
+1. index.html: Home. Hero with a team photo, next match, latest news, "Join the team" button
+2. schedule.html: Schedule and results. Fixtures table; scores marked with .result-win, .result-loss, .result-draw
+3. roster.html: Roster. Player cards with photo, name, position, and year
+4. news.html: News. Article cards, newest first
+5. join.html: Join the team. Training times and place, who to contact, FAQ
+6. support.html: Support us. Sponsors and how to donate
+7. contact.html: Contact. Email, social links, field location
+[Add, remove, or rename pages to match the ideation meeting. For each page, list its sections and the real content.]
+
+STYLE
+- Link styles/UCSCstyle.css on every page. Don't add inline styles or new stylesheets.
+  If a component is missing, add it at the end of UCSCstyle.css in a new numbered section.
+- Use the stylesheet's classes: .site-header, .site-nav, .hero, .section, .section--alt,
+  .section--blue, .section--gold, .container, .grid, .card, .card--accent, .button,
+  .button--gold, .button--outline, .table-wrap, .site-footer, .skip-link.
+- Follow the editorial rules at the top of UCSCstyle.css: sentence-case headlines,
+  "UC Santa Cruz" in body text, times written as "7 a.m.", en dashes for ranges, serial comma.
+- The same header, navigation, and footer on every page. Mark the current page
+  with aria-current="page".
+
+IMAGES AND ASSETS
+- Team and match photos are in res/. Use only files that exist there.
+  List any image you need but can't find instead of inventing a file name.
+- UC Santa Cruz logos and marks are in assets/. Don't stretch, recolor, or crop them.
+- Every image gets descriptive alt text.
+
+TECHNICAL
+- Plain HTML and CSS, no build step, so GitHub Pages can serve the main branch as is.
+- Relative links only (href="roster.html", not "/roster.html"), because the site is
+  published at https://arthur1421.github.io/UCSC-Rugby/
+- Mobile first. Check every page at phone width.
+- Mark any placeholder content [TO CONFIRM].
+
+WHEN YOU FINISH
+- List the files you created or changed, and anything the team still needs to supply.
+- Don't commit until I've reviewed the pages in the browser.</pre>
+      </div>
+      <p class="hint">Build one or two pages first, check them, then ask for the rest. It's easier to correct direction early.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    Styled with the UCSC Rugby stylesheet (<code>styles/UCSCstyle.css</code>), based on the UC Santa Cruz brand guide.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-prompt');
+  var pre = document.getElementById('prompt-text');
+  function selectText() {
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = pre.textContent;
+    function done(msg) {
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = 'Copy prompt'; }, 2000);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () {
+        selectText(); done('Press Ctrl+C or ⌘C to copy');
+      });
+    } catch (e) {
+      selectText(); done('Press Ctrl+C or ⌘C to copy');
+    }
+  });
+})();
+</script>
+</body>
+</html>
