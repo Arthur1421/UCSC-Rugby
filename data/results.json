@@ -1,0 +1,106 @@
+{
+  "results": [
+    {
+      "date": "2026-10-17",
+      "season": "2026–27",
+      "team": "mens-a-side",
+      "opponent": "USC",
+      "homeAway": "home",
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "competition": "Nonleague",
+      "report": ""
+    },
+    {
+      "date": "2026-10-31",
+      "season": "2026–27",
+      "team": "mens-a-side",
+      "opponent": "American River College",
+      "homeAway": "home",
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "competition": "Nonleague",
+      "report": ""
+    },
+    {
+      "date": "2026-11-07",
+      "season": "2026–27",
+      "team": "mens-a-side",
+      "opponent": "Saint Mary's",
+      "homeAway": "home",
+      "scoreFor": 0,
+      "scoreAgainst": 96,
+      "competition": "D1A California Conference",
+      "report": "",
+      "note": "Score supplied by the team [CONFIRM]"
+    },
+    {
+      "date": "2026-11-07",
+      "season": "2026–27",
+      "team": "mens-b-side",
+      "opponent": "Saint Mary's",
+      "homeAway": "home",
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "competition": "League",
+      "report": ""
+    },
+    {
+      "date": "2026-11-14",
+      "season": "2026–27",
+      "team": "mens-a-side",
+      "opponent": "San José State",
+      "homeAway": "away",
+      "scoreFor": 49,
+      "scoreAgainst": 52,
+      "competition": "",
+      "report": "",
+      "note": "Score supplied by the team [CONFIRM]"
+    },
+    {
+      "date": "2026-11-21",
+      "season": "2026–27",
+      "team": "mens-a-side",
+      "opponent": "Sacramento State",
+      "homeAway": "home",
+      "scoreFor": 10,
+      "scoreAgainst": 51,
+      "competition": "D1A California Conference",
+      "report": "",
+      "note": "Score supplied by the team [CONFIRM]"
+    },
+    {
+      "date": "2026-11-21",
+      "season": "2026–27",
+      "team": "mens-b-side",
+      "opponent": "Sacramento State",
+      "homeAway": "home",
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "competition": "League",
+      "report": ""
+    },
+    {
+      "date": "2026-11-21",
+      "season": "2026–27",
+      "team": "womens-a-side",
+      "opponent": "UC Davis",
+      "homeAway": "home",
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "competition": "League",
+      "report": ""
+    },
+    {
+      "date": "2026-11-21",
+      "season": "2026–27",
+      "team": "womens-b-side",
+      "opponent": "UC Davis",
+      "homeAway": "home",
+      "scoreFor": null,
+      "scoreAgainst": null,
+      "competition": "League",
+      "report": ""
+    }
+  ]
+}

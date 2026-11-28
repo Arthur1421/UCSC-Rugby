@@ -1,0 +1,34 @@
+name: Rebuild team calendar
+
+# Regenerates calendar.ics whenever the schedule changes, so the
+# "Subscribe to the calendar" link always matches data/schedule.json.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/schedule.json
+      - data/site.json
+      - tools/build_calendar.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build calendar.ics
+        run: python3 tools/build_calendar.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- calendar.ics; then
+            echo "calendar.ics is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calendar.ics
+          git commit -m "Rebuild calendar.ics from schedule.json"
+          git push

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /tools/
+
+Sitemap: https://arthur1421.github.io/UCSC-Rugby/sitemap.xml

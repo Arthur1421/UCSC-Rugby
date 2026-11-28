@@ -1,0 +1,145 @@
+{
+  "sampleContent": true,
+  "siteUrl": "https://arthur1421.github.io/UCSC-Rugby/",
+  "clubName": "UC Santa Cruz Rugby",
+  "founded": 1967,
+  "email": "team@example.com",
+  "mailingAddress": "[CONFIRM: mailing address for checks]",
+  "social": [
+    {
+      "network": "instagram",
+      "label": "Men's rugby on Instagram",
+      "handle": "@ucscmensrugby",
+      "url": "https://www.instagram.com/ucscmensrugby/"
+    },
+    {
+      "network": "instagram",
+      "label": "Women's rugby on Instagram",
+      "handle": "@ucscwomensrugby",
+      "url": "https://www.instagram.com/ucscwomensrugby/"
+    },
+    {
+      "network": "facebook",
+      "label": "Men's rugby on Facebook",
+      "handle": "Men's team group",
+      "url": "https://www.facebook.com/groups/130515466974152/"
+    },
+    {
+      "network": "facebook",
+      "label": "Alumni on Facebook",
+      "handle": "Alumni group",
+      "url": "https://www.facebook.com/groups/22906861513/"
+    },
+    {
+      "network": "linkedin",
+      "label": "Alumni on LinkedIn",
+      "handle": "Black & Gold Society group",
+      "url": "https://www.linkedin.com/groups/13381035/"
+    }
+  ],
+  "homeVenue": "home",
+  "fundraising": {
+    "campaign": "2026–27 season fund",
+    "goal": 20000,
+    "raised": 7450,
+    "donors": 64,
+    "deadline": "2027-03-31",
+    "updated": "2026-11-28"
+  },
+  "allocation": [
+    {
+      "icon": "equipment",
+      "title": "Equipment",
+      "percent": 30,
+      "text": "Match balls, tackle bags, scrum pads, first-aid kits, and jerseys that hold up through a muddy season."
+    },
+    {
+      "icon": "travel",
+      "title": "Travel and tournaments",
+      "percent": 35,
+      "text": "Vans, fuel, hotel rooms, and entry fees so we can play every league match and the tournaments we earn."
+    },
+    {
+      "icon": "field",
+      "title": "Field and facility fees",
+      "percent": 15,
+      "text": "Pitch rental, lights for evening training, and referee fees for home matches."
+    },
+    {
+      "icon": "scholarship",
+      "title": "Dues relief",
+      "percent": 20,
+      "text": "Player scholarships that cover dues, so no student sits out because of cost."
+    }
+  ],
+  "stats": [
+    {
+      "value": "1967",
+      "label": "Men's club founded, the first sport at UC Santa Cruz"
+    },
+    {
+      "value": "1979",
+      "label": "Women's club founded"
+    },
+    {
+      "value": "2006",
+      "label": "Women's Division II national champions"
+    },
+    {
+      "value": "D1A",
+      "label": "Men compete in the top collegiate tier"
+    }
+  ],
+  "donate": {
+    "primary": {
+      "label": "Give online",
+      "processor": "[CONFIRM: UC Santa Cruz Foundation, Zeffy, or Stripe]",
+      "url": "",
+      "amountParam": ""
+    },
+    "options": [
+      {
+        "id": "venmo",
+        "label": "Venmo",
+        "handle": "[CONFIRM: @club-handle]",
+        "url": "",
+        "qr": true
+      },
+      {
+        "id": "paypal",
+        "label": "PayPal",
+        "handle": "[CONFIRM: PayPal account or link]",
+        "url": "",
+        "qr": true
+      }
+    ],
+    "tiers": [
+      {
+        "amount": 25,
+        "impact": "Tape, ice packs, and first-aid supplies for one match day"
+      },
+      {
+        "amount": 50,
+        "impact": "One new match ball"
+      },
+      {
+        "amount": 100,
+        "impact": "A tackle shield for safe contact training"
+      },
+      {
+        "amount": 250,
+        "impact": "One player's share of travel to an away tournament"
+      },
+      {
+        "amount": 500,
+        "impact": "A full season of dues for a player who needs help"
+      }
+    ],
+    "defaultAmount": 100,
+    "taxNote": "[CONFIRM: Gifts made through the UC Santa Cruz Foundation are usually tax-deductible. Payments to the club by Venmo or PayPal usually are not. Check with the club treasurer before stating this publicly.]"
+  },
+  "alumniSite": {
+    "label": "Black & Gold Society alumni site",
+    "url": "https://www.slugrugby.com/"
+  }
+}

@@ -1,0 +1,420 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//UC Santa Cruz Rugby//Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UC Santa Cruz Rugby
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+TZNAME:PDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-10-17-mens-usc@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261017T130000
+DTEND;TZID=America/Los_Angeles:20261017T144000
+SUMMARY:UC Santa Cruz Men's rugby vs. USC
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 1 p.m.\nSchedule: https:/
+ /arthur1421.github.io/UCSC-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-24-mens-slugfest@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261024T090000
+DTEND;TZID=America/Los_Angeles:20261024T173000
+SUMMARY:UC Santa Cruz Men's rugby: Slugfest
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nTournament day. First game at 10 a.m.\, la
+ st game at 4:30 p.m.\nSchedule: https://arthur1421.github.i
+ o/UCSC-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-24-womens-slugfest@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261024T090000
+DTEND;TZID=America/Los_Angeles:20261024T173000
+SUMMARY:UC Santa Cruz Women's rugby: Slugfest
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nTournament day.\nSchedule: https://arthur1
+ 421.github.io/UCSC-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-31-mens-arc@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261031T130000
+DTEND;TZID=America/Los_Angeles:20261031T144000
+SUMMARY:UC Santa Cruz Men's rugby vs. American River College
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 1 p.m.\nListed as ARC on 
+ the team schedule [CONFIRM full name].\nSchedule: https://a
+ rthur1421.github.io/UCSC-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-31-mens-rookie-10s@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:UC Santa Cruz Men's rugby: Rookie 10s
+LOCATION:Stanford University\, Stanford\, CA 94305
+DESCRIPTION:Away\nTen-a-side tournament for first-year playe
+ rs.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/sche
+ dule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-31-womens-rookie-10s@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:UC Santa Cruz Women's rugby: Rookie 10s
+LOCATION:Stanford University\, Stanford\, CA 94305
+DESCRIPTION:Away\nTen-a-side tournament for first-year playe
+ rs.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/sche
+ dule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-07-mens-smc@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261107T113000
+DTEND;TZID=America/Los_Angeles:20261107T162500
+SUMMARY:UC Santa Cruz Men's rugby vs. Saint Mary's
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: C-side 11:30 a.m.\, A-side 1 p.m
+ .\, B-side 2:45 p.m.\nListed as SMC on the team schedule [C
+ ONFIRM].\nSchedule: https://arthur1421.github.io/UCSC-Rugby
+ /schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-14-mens-sjsu@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261114T190000
+DTEND;TZID=America/Los_Angeles:20261114T204000
+SUMMARY:UC Santa Cruz Men's rugby at San José State
+LOCATION:San José State University\, San Jose\, CA 95192
+DESCRIPTION:Away\nKickoffs: 7 p.m. kickoff\nEvening kickoff.
+ \nSchedule: https://arthur1421.github.io/UCSC-Rugby/schedul
+ e.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-21-womens-uc-davis@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261121T093000
+DTEND;TZID=America/Los_Angeles:20261121T125500
+SUMMARY:UC Santa Cruz Women's rugby vs. UC Davis
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 9:30 a.m.\, B-side 11:15 
+ a.m.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/sch
+ edule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-21-mens-sac-state@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261121T130000
+DTEND;TZID=America/Los_Angeles:20261121T162500
+SUMMARY:UC Santa Cruz Men's rugby vs. Sacramento State
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 1 p.m.\, B-side 2:45 p.m.
+ \nSchedule: https://arthur1421.github.io/UCSC-Rugby/schedul
+ e.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-mens-silicon-valley@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20261205T130000
+DTEND;TZID=America/Los_Angeles:20261205T162500
+SUMMARY:UC Santa Cruz Men's rugby vs. Silicon Valley
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 1 p.m.\, B-side 2:45 p.m.
+ \nSchedule: https://arthur1421.github.io/UCSC-Rugby/schedul
+ e.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-mens-mini-camp@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270104
+SUMMARY:UC Santa Cruz Men's rugby: Mini-camp
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nTwo-day preseason camp before the spring l
+ eague.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/s
+ chedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-womens-mini-camp@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270104
+SUMMARY:UC Santa Cruz Women's rugby: Mini-camp
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nTwo-day preseason camp before the spring l
+ eague.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/s
+ chedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-mens-tbd@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:UC Santa Cruz Men's rugby: opponent to be announced
+LOCATION:Venue to be announced
+DESCRIPTION:Schedule: https://arthur1421.github.io/UCSC-Rugb
+ y/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-womens-seahawks@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:UC Santa Cruz Women's rugby vs. Seahawks
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nTo be confirmed.\nSchedule: https://arthur
+ 1421.github.io/UCSC-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-mens-tbd@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:UC Santa Cruz Men's rugby: opponent to be announced
+LOCATION:Venue to be announced
+DESCRIPTION:Schedule: https://arthur1421.github.io/UCSC-Rugb
+ y/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-womens-fresno-state@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20270123T100000
+DTEND;TZID=America/Los_Angeles:20270123T132500
+SUMMARY:UC Santa Cruz Women's rugby vs. Fresno State
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 10 a.m.\, B-side 11:45 a.
+ m.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/sched
+ ule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-mens-uc-davis@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:UC Santa Cruz Men's rugby at UC Davis
+LOCATION:UC Davis\, Davis\, CA 95616
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-mens-twu@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20270130T130000
+DTEND;TZID=America/Los_Angeles:20270130T162500
+SUMMARY:UC Santa Cruz Men's rugby vs. TWU
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 1 p.m.\, B-side 2:45 p.m.
+ \nListed as TWU on the team schedule [CONFIRM full name].\n
+ Schedule: https://arthur1421.github.io/UCSC-Rugby/schedule.
+ html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-womens-cal-poly@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:UC Santa Cruz Women's rugby at Cal Poly
+LOCATION:Cal Poly\, San Luis Obispo\, CA 93407
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-mens-cal-poly@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20270206T130000
+DTEND;TZID=America/Los_Angeles:20270206T162500
+SUMMARY:UC Santa Cruz Men's rugby vs. Cal Poly
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 1 p.m.\, B-side 2:45 p.m.
+ \nSchedule: https://arthur1421.github.io/UCSC-Rugby/schedul
+ e.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-womens-sac-state@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:UC Santa Cruz Women's rugby at Sacramento State
+LOCATION:Sacramento State\, Sacramento\, CA 95819
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-13-womens-stanford@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;TZID=America/Los_Angeles:20270213T100000
+DTEND;TZID=America/Los_Angeles:20270213T132500
+SUMMARY:UC Santa Cruz Women's rugby vs. Stanford
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nKickoffs: A-side 10 a.m.\, B-side 11:45 a.
+ m.\nSchedule: https://arthur1421.github.io/UCSC-Rugby/sched
+ ule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-13-mens-santa-clara@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:UC Santa Cruz Men's rugby at Santa Clara
+LOCATION:Santa Clara University\, Santa Clara\, CA 95053
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-20-mens-sdsu@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:UC Santa Cruz Men's rugby at San Diego State
+LOCATION:San Diego State University\, San Diego\, CA 92182
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-20-womens-chico-state@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:UC Santa Cruz Women's rugby vs. Chico State
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-27-mens-ucsb@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:UC Santa Cruz Men's rugby at UC Santa Barbara
+LOCATION:UC Santa Barbara\, Santa Barbara\, CA 93106
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-27-womens-cal@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:UC Santa Cruz Women's rugby at Cal
+LOCATION:UC Berkeley\, Berkeley\, CA 94720
+DESCRIPTION:Away\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-06-mens-tbd@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:UC Santa Cruz Men's rugby: opponent to be announced
+LOCATION:Venue to be announced
+DESCRIPTION:Schedule: https://arthur1421.github.io/UCSC-Rugb
+ y/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-06-womens-playoffs@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:UC Santa Cruz Women's rugby: Playoffs
+LOCATION:Venue to be announced
+DESCRIPTION:Depends on league standings.\nSchedule: https://
+ arthur1421.github.io/UCSC-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-20-club-tour@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270328
+SUMMARY:UC Santa Cruz Spring tour
+LOCATION:Venue to be announced
+DESCRIPTION:Away\nDestination to be announced.\nSchedule: ht
+ tps://arthur1421.github.io/UCSC-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-10-club-playoffs@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270502
+SUMMARY:UC Santa Cruz Playoffs
+LOCATION:Venue to be announced
+DESCRIPTION:Postseason window. Dates and opponents depend on
+  league standings.\nSchedule: https://arthur1421.github.io/
+ UCSC-Rugby/schedule.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-22-mens-alumni@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:UC Santa Cruz Men's rugby: Alumni match
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-22-womens-alumni@ucsc-rugby
+DTSTAMP:20261128T224922Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:UC Santa Cruz Women's rugby: Alumni match
+LOCATION:UC Santa Cruz (home pitch)\, East Field\, 1156 High
+  St.\, Santa Cruz\, CA 95064
+DESCRIPTION:Home\nSchedule: https://arthur1421.github.io/UCS
+ C-Rugby/schedule.html
+GEO:36.9947;-122.0541
+END:VEVENT
+END:VCALENDAR

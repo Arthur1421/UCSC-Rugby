@@ -1,0 +1,498 @@
+{
+  "season": "2026–27",
+  "source": "Team schedule photo, docs/IMG_4965.HEIC. Shaded rows on the original are marked \"league\": true [CONFIRM].",
+  "venues": {
+    "home": {
+      "name": "UC Santa Cruz (home pitch)",
+      "address": "East Field, 1156 High St., Santa Cruz, CA 95064",
+      "lat": 36.9947,
+      "lng": -122.0541,
+      "notes": "[CONFIRM exact field and map coordinates]"
+    },
+    "stanford": {
+      "name": "Stanford University",
+      "address": "Stanford, CA 94305"
+    },
+    "sjsu": {
+      "name": "San José State University",
+      "address": "San Jose, CA 95192"
+    },
+    "uc-davis": {
+      "name": "UC Davis",
+      "address": "Davis, CA 95616"
+    },
+    "santa-clara": {
+      "name": "Santa Clara University",
+      "address": "Santa Clara, CA 95053"
+    },
+    "sdsu": {
+      "name": "San Diego State University",
+      "address": "San Diego, CA 92182"
+    },
+    "ucsb": {
+      "name": "UC Santa Barbara",
+      "address": "Santa Barbara, CA 93106"
+    },
+    "cal-poly": {
+      "name": "Cal Poly",
+      "address": "San Luis Obispo, CA 93407"
+    },
+    "sac-state": {
+      "name": "Sacramento State",
+      "address": "Sacramento, CA 95819"
+    },
+    "cal": {
+      "name": "UC Berkeley",
+      "address": "Berkeley, CA 94720"
+    },
+    "tba": {
+      "name": "Venue to be announced"
+    }
+  },
+  "games": [
+    {
+      "id": "2026-10-17-mens-usc",
+      "date": "2026-10-17",
+      "program": "mens",
+      "type": "match",
+      "opponent": "USC",
+      "homeAway": "home",
+      "venue": "home",
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "13:00"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-24-mens-slugfest",
+      "date": "2026-10-24",
+      "program": "mens",
+      "type": "tournament",
+      "title": "Slugfest",
+      "homeAway": "home",
+      "venue": "home",
+      "time": "09:00",
+      "endTime": "17:30",
+      "notes": "Tournament day. First game at 10 a.m., last game at 4:30 p.m."
+    },
+    {
+      "id": "2026-10-24-womens-slugfest",
+      "date": "2026-10-24",
+      "program": "womens",
+      "type": "tournament",
+      "title": "Slugfest",
+      "homeAway": "home",
+      "venue": "home",
+      "time": "09:00",
+      "endTime": "17:30",
+      "notes": "Tournament day."
+    },
+    {
+      "id": "2026-10-31-mens-arc",
+      "date": "2026-10-31",
+      "program": "mens",
+      "type": "match",
+      "opponent": "American River College",
+      "homeAway": "home",
+      "venue": "home",
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "13:00"
+        }
+      ],
+      "notes": "Listed as ARC on the team schedule [CONFIRM full name]."
+    },
+    {
+      "id": "2026-10-31-mens-rookie-10s",
+      "date": "2026-10-31",
+      "program": "mens",
+      "type": "tournament",
+      "title": "Rookie 10s",
+      "homeAway": "away",
+      "venue": "stanford",
+      "notes": "Ten-a-side tournament for first-year players."
+    },
+    {
+      "id": "2026-10-31-womens-rookie-10s",
+      "date": "2026-10-31",
+      "program": "womens",
+      "type": "tournament",
+      "title": "Rookie 10s",
+      "homeAway": "away",
+      "venue": "stanford",
+      "notes": "Ten-a-side tournament for first-year players."
+    },
+    {
+      "id": "2026-11-07-mens-smc",
+      "date": "2026-11-07",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Saint Mary's",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true,
+      "kickoffs": [
+        {
+          "side": "C",
+          "time": "11:30"
+        },
+        {
+          "side": "A",
+          "time": "13:00"
+        },
+        {
+          "side": "B",
+          "time": "14:45"
+        }
+      ],
+      "notes": "Listed as SMC on the team schedule [CONFIRM]."
+    },
+    {
+      "id": "2026-11-14-mens-sjsu",
+      "date": "2026-11-14",
+      "program": "mens",
+      "type": "match",
+      "opponent": "San José State",
+      "homeAway": "away",
+      "venue": "sjsu",
+      "kickoffs": [
+        {
+          "side": "",
+          "time": "19:00"
+        }
+      ],
+      "notes": "Evening kickoff."
+    },
+    {
+      "id": "2026-11-21-mens-sac-state",
+      "date": "2026-11-21",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Sacramento State",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true,
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "13:00"
+        },
+        {
+          "side": "B",
+          "time": "14:45"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-womens-uc-davis",
+      "date": "2026-11-21",
+      "program": "womens",
+      "type": "match",
+      "opponent": "UC Davis",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true,
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "09:30"
+        },
+        {
+          "side": "B",
+          "time": "11:15"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-mens-silicon-valley",
+      "date": "2026-12-05",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Silicon Valley",
+      "homeAway": "home",
+      "venue": "home",
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "13:00"
+        },
+        {
+          "side": "B",
+          "time": "14:45"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-mens-mini-camp",
+      "date": "2027-01-02",
+      "endDate": "2027-01-03",
+      "program": "mens",
+      "type": "camp",
+      "title": "Mini-camp",
+      "homeAway": "home",
+      "venue": "home",
+      "notes": "Two-day preseason camp before the spring league."
+    },
+    {
+      "id": "2027-01-02-womens-mini-camp",
+      "date": "2027-01-02",
+      "endDate": "2027-01-03",
+      "program": "womens",
+      "type": "camp",
+      "title": "Mini-camp",
+      "homeAway": "home",
+      "venue": "home",
+      "notes": "Two-day preseason camp before the spring league."
+    },
+    {
+      "id": "2027-01-09-mens-tbd",
+      "date": "2027-01-09",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Opponent to be announced",
+      "homeAway": "tbd",
+      "venue": "tba"
+    },
+    {
+      "id": "2027-01-09-womens-seahawks",
+      "date": "2027-01-09",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Seahawks",
+      "homeAway": "home",
+      "venue": "home",
+      "notes": "To be confirmed."
+    },
+    {
+      "id": "2027-01-16-mens-tbd",
+      "date": "2027-01-16",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Opponent to be announced",
+      "homeAway": "tbd",
+      "venue": "tba"
+    },
+    {
+      "id": "2027-01-23-mens-uc-davis",
+      "date": "2027-01-23",
+      "program": "mens",
+      "type": "match",
+      "opponent": "UC Davis",
+      "homeAway": "away",
+      "venue": "uc-davis",
+      "league": true
+    },
+    {
+      "id": "2027-01-23-womens-fresno-state",
+      "date": "2027-01-23",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Fresno State",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true,
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "10:00"
+        },
+        {
+          "side": "B",
+          "time": "11:45"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-30-mens-twu",
+      "date": "2027-01-30",
+      "program": "mens",
+      "type": "match",
+      "opponent": "TWU",
+      "homeAway": "home",
+      "venue": "home",
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "13:00"
+        },
+        {
+          "side": "B",
+          "time": "14:45"
+        }
+      ],
+      "notes": "Listed as TWU on the team schedule [CONFIRM full name]."
+    },
+    {
+      "id": "2027-01-30-womens-cal-poly",
+      "date": "2027-01-30",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Cal Poly",
+      "homeAway": "away",
+      "venue": "cal-poly",
+      "league": true
+    },
+    {
+      "id": "2027-02-06-mens-cal-poly",
+      "date": "2027-02-06",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Cal Poly",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true,
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "13:00"
+        },
+        {
+          "side": "B",
+          "time": "14:45"
+        }
+      ]
+    },
+    {
+      "id": "2027-02-06-womens-sac-state",
+      "date": "2027-02-06",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Sacramento State",
+      "homeAway": "away",
+      "venue": "sac-state",
+      "league": true
+    },
+    {
+      "id": "2027-02-13-mens-santa-clara",
+      "date": "2027-02-13",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Santa Clara",
+      "homeAway": "away",
+      "venue": "santa-clara",
+      "league": true
+    },
+    {
+      "id": "2027-02-13-womens-stanford",
+      "date": "2027-02-13",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Stanford",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true,
+      "kickoffs": [
+        {
+          "side": "A",
+          "time": "10:00"
+        },
+        {
+          "side": "B",
+          "time": "11:45"
+        }
+      ]
+    },
+    {
+      "id": "2027-02-20-mens-sdsu",
+      "date": "2027-02-20",
+      "program": "mens",
+      "type": "match",
+      "opponent": "San Diego State",
+      "homeAway": "away",
+      "venue": "sdsu",
+      "league": true
+    },
+    {
+      "id": "2027-02-20-womens-chico-state",
+      "date": "2027-02-20",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Chico State",
+      "homeAway": "home",
+      "venue": "home",
+      "league": true
+    },
+    {
+      "id": "2027-02-27-mens-ucsb",
+      "date": "2027-02-27",
+      "program": "mens",
+      "type": "match",
+      "opponent": "UC Santa Barbara",
+      "homeAway": "away",
+      "venue": "ucsb",
+      "league": true
+    },
+    {
+      "id": "2027-02-27-womens-cal",
+      "date": "2027-02-27",
+      "program": "womens",
+      "type": "match",
+      "opponent": "Cal",
+      "homeAway": "away",
+      "venue": "cal",
+      "league": true
+    },
+    {
+      "id": "2027-03-06-mens-tbd",
+      "date": "2027-03-06",
+      "program": "mens",
+      "type": "match",
+      "opponent": "Opponent to be announced",
+      "homeAway": "tbd",
+      "venue": "tba"
+    },
+    {
+      "id": "2027-03-06-womens-playoffs",
+      "date": "2027-03-06",
+      "program": "womens",
+      "type": "playoffs",
+      "title": "Playoffs",
+      "homeAway": "tbd",
+      "venue": "tba",
+      "notes": "Depends on league standings."
+    },
+    {
+      "id": "2027-03-20-club-tour",
+      "date": "2027-03-20",
+      "endDate": "2027-03-27",
+      "program": "club",
+      "type": "tour",
+      "title": "Spring tour",
+      "homeAway": "away",
+      "venue": "tba",
+      "notes": "Destination to be announced."
+    },
+    {
+      "id": "2027-04-10-club-playoffs",
+      "date": "2027-04-10",
+      "endDate": "2027-05-01",
+      "program": "club",
+      "type": "playoffs",
+      "title": "Playoffs",
+      "homeAway": "tbd",
+      "venue": "tba",
+      "notes": "Postseason window. Dates and opponents depend on league standings."
+    },
+    {
+      "id": "2027-05-22-mens-alumni",
+      "date": "2027-05-22",
+      "program": "mens",
+      "type": "alumni",
+      "title": "Alumni match",
+      "homeAway": "home",
+      "venue": "home"
+    },
+    {
+      "id": "2027-05-22-womens-alumni",
+      "date": "2027-05-22",
+      "program": "womens",
+      "type": "alumni",
+      "title": "Alumni match",
+      "homeAway": "home",
+      "venue": "home"
+    }
+  ]
+}

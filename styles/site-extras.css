@@ -1,0 +1,1270 @@
+/* ==========================================================================
+   UCSC Rugby — site extras
+   Loaded after styles/UCSCstyle.css. Adds components the brand stylesheet
+   doesn't have and reuses its variables. It does not redefine brand colors,
+   type, buttons, or cards.
+   ========================================================================== */
+
+:root {
+  --color-muted: #5d6872;          /* 5.3:1 on --color-bg-alt, 5.8:1 on white */
+  --shadow-sm: 0 1px 2px rgba(0, 30, 60, 0.08);
+  --shadow-md: 0 2px 4px rgba(0, 30, 60, 0.06), 0 8px 24px rgba(0, 30, 60, 0.10);
+  --pending: #f3f0e2;
+}
+
+html { scroll-padding-top: 6rem; }
+main:focus { outline: none; }
+
+.icon {
+  display: inline-flex;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -0.15em;
+}
+.icon svg { width: 100%; height: 100%; }
+.icon--lg { width: 2.25rem; height: 2.25rem; }
+
+.muted { color: var(--color-muted); }
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ucsc-blue-medium);
+}
+
+/* --------------------------------------------------------------------------
+   1. Header: sticky bar, persistent Donate button, mobile menu
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header .header-bar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.site-logo { line-height: 1.15; }
+.site-logo img { height: 3rem; width: auto; }
+
+.site-nav { order: 2; margin-left: auto; }
+.header-actions {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.header-donate { padding: 0.6rem 1.25rem; }
+.header-donate[aria-current="page"] { box-shadow: 0 0 0 3px var(--white); }
+
+.site-header :focus-visible { outline-color: var(--ucsc-gold); }
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform var(--transition);
+}
+.nav-toggle__bars { position: relative; }
+.nav-toggle__bars::before,
+.nav-toggle__bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle__bars::before { top: -6px; }
+.nav-toggle__bars::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 64rem) {
+  .header-actions { order: 2; margin-left: auto; }
+  .site-nav { order: 3; flex-basis: 100%; margin-left: 0; }
+  .js .nav-toggle { display: inline-flex; }
+  .js .site-nav:not(.is-open) { display: none; }
+  .site-nav ul { flex-direction: column; gap: 0; padding-bottom: var(--space-3); }
+  .site-nav a {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] { border-bottom-color: var(--ucsc-gold); }
+}
+
+@media (max-width: 36rem) {
+  .js .site-header .header-bar { flex-wrap: nowrap; gap: var(--space-2); }
+  .js .site-header .header-bar .site-nav { position: absolute; left: 0; right: 0; top: 100%; padding-inline: var(--space-4); background: var(--ucsc-blue); border-bottom: 4px solid var(--ucsc-gold); }
+  .site-header .header-bar { position: relative; }
+  .site-logo { font-size: var(--fs-base); gap: var(--space-2); }
+  .site-logo img { height: 2.5rem; }
+  .header-donate { padding: 0.5rem 0.875rem; }
+  .nav-toggle { padding: 0.5rem 0.625rem; }
+  .nav-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Preview notice shown while data/site.json has "sampleContent": true */
+.sample-notice {
+  background: #fff4c2;
+  border-bottom: 1px solid #e6c200;
+  color: var(--gray-800);
+  font-size: var(--fs-sm);
+}
+.sample-notice p { margin: 0; padding-block: var(--space-2); max-width: none; }
+
+.notice {
+  padding: var(--space-3);
+  border-left: 4px solid var(--ucsc-blue-medium);
+  background: var(--color-bg-alt);
+  max-width: none;
+}
+.notice--error { border-left-color: var(--ucsc-rubine); }
+.loading { color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   2. Heroes
+   -------------------------------------------------------------------------- */
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(82vh, 48rem);
+}
+.hero > .hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 40%;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  max-width: 13ch;
+  margin-bottom: var(--space-3);
+}
+.hero__eyebrow {
+  color: var(--ucsc-gold);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.hero__lead {
+  max-width: 40ch;
+  font-size: var(--fs-lg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.hero__actions,
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Outline button for use on dark photos and blue sections */
+.button--light {
+  background: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+.button--light:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ucsc-blue);
+}
+
+/* UCSCstyle.css colors every link in blue and gold sections. Keep button
+   text readable there. */
+.page-hero a.button,
+.section--blue a.button,
+.section--gold a.button { color: var(--white); }
+.page-hero a.button--gold,
+.section--blue a.button--gold,
+.section--gold a.button--gold,
+.section--gold a.button--outline { color: var(--ucsc-blue); }
+.page-hero a.button--light:hover,
+.section--blue a.button--light:hover { color: var(--ucsc-blue); }
+.section--gold a.button--outline:hover { color: var(--white); }
+
+.button--small {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.45rem 0.9rem;
+  font-size: var(--fs-sm);
+}
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Inner page banner */
+.page-hero {
+  padding-block: var(--space-6) var(--space-5);
+  background: var(--ucsc-blue);
+  border-bottom: 4px solid var(--ucsc-gold);
+  color: var(--white);
+}
+.page-hero h1 { color: var(--white); margin-bottom: var(--space-3); }
+.page-hero .eyebrow { color: var(--ucsc-gold); }
+.page-hero p { color: #e3ecf4; font-size: var(--fs-lg); max-width: 60ch; }
+.page-hero a { color: var(--ucsc-gold); }
+
+/* Banner with photo beside the text (Donate) */
+.page-hero--split .container {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.page-hero--split img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 4px solid var(--ucsc-gold);
+}
+
+/* --------------------------------------------------------------------------
+   3. Section helpers
+   -------------------------------------------------------------------------- */
+.section-head { margin-bottom: var(--space-5); }
+.section-head p { color: var(--color-muted); }
+.section--blue .section-head p,
+.section--blue p { color: #e3ecf4; }
+.section-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.section-head--row > div { max-width: 44rem; }
+
+.split {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.split--top { align-items: start; }
+.split img { width: 100%; height: auto; border-radius: var(--radius); }
+
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+
+.card { box-shadow: var(--shadow-sm); }
+.card__actions,
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.meta-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-3) 0;
+  font-size: var(--fs-sm);
+}
+.meta-list dt { font-weight: 700; color: var(--ucsc-blue); }
+.meta-list dd { margin: 0; }
+
+.todo {
+  background: #fff4c2;
+  padding: 0 0.2em;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Fundraising progress and budget cards
+   -------------------------------------------------------------------------- */
+.fund {
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--ucsc-gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+.fund p { margin: 0; max-width: none; }
+.fund__label { font-weight: 700; color: var(--ucsc-blue); }
+.fund__figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.fund__raised {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--ucsc-blue);
+  line-height: 1.1;
+}
+.fund__of { font-size: var(--fs-base); font-weight: 400; color: var(--color-muted); }
+.fund__pct { font-size: var(--fs-lg); font-weight: 700; color: var(--ucsc-blue); }
+.fund__meta { font-size: var(--fs-sm); color: var(--color-muted); }
+
+.progress {
+  height: 1rem;
+  margin-block: var(--space-3);
+  overflow: hidden;
+  background: var(--gray-200);
+  border-radius: 999px;
+}
+.progress__bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ucsc-blue), var(--ucsc-blue-medium));
+  border-radius: inherit;
+  transition: width 900ms ease-out;
+}
+
+.alloc .card__body { display: grid; gap: var(--space-2); align-content: start; }
+.alloc p { margin: 0; }
+.alloc__icon { color: var(--ucsc-blue); }
+.alloc__percent {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ucsc-blue);
+}
+
+/* Impact stats on blue */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li { max-width: none; margin: 0; }
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--ucsc-gold);
+}
+.stat__value {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ucsc-gold);
+}
+.stat__label { color: #e3ecf4; font-size: var(--fs-sm); }
+
+/* --------------------------------------------------------------------------
+   5. Match cards and badges
+   -------------------------------------------------------------------------- */
+.match-card .card__body > * + * { margin-top: var(--space-2); }
+.match-card .card__body > .eyebrow + * { margin-top: 0; }
+.match-card p { margin-bottom: 0; }
+.match-card__title { font-size: var(--fs-h3); margin-bottom: 0; }
+.match-card__when,
+.game__when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  font-weight: 500;
+}
+.game-times { color: var(--color-muted); font-weight: 400; }
+.match-card__venue { display: flex; gap: var(--space-2); align-items: center; color: var(--color-muted); }
+.scoreline { display: flex; align-items: center; gap: var(--space-3); }
+.score {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ucsc-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.game-badges { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ucsc-blue);
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.badge--away { background: var(--white); color: var(--ucsc-blue); border-color: var(--ucsc-blue); }
+.badge--neutral,
+.badge--tbd { background: var(--gray-050); color: var(--gray-800); border-color: var(--gray-200); }
+.badge--program,
+.badge--team,
+.badge--type,
+.badge--level { background: var(--gray-050); color: var(--ucsc-blue); border-color: var(--gray-200); }
+.badge--league { background: var(--ucsc-gold); color: var(--ucsc-blue); }
+.badge--win { background: var(--ucsc-teal); }
+.badge--loss { background: var(--ucsc-rubine); }
+.badge--tie { background: var(--gray-500); }
+.badge--pending { background: var(--pending); color: var(--gray-800); border-color: #ddd5b0; }
+
+/* --------------------------------------------------------------------------
+   6. Photo strip and sponsors
+   -------------------------------------------------------------------------- */
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.photo-strip li { margin: 0; max-width: none; }
+.photo-strip__link { display: block; overflow: hidden; border-radius: var(--radius); }
+.photo-strip img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.photo-strip__link:hover img { transform: scale(1.04); }
+
+.sponsor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sponsor {
+  display: grid;
+  place-items: center;
+  gap: var(--space-1);
+  min-width: 11rem;
+  min-height: 5.5rem;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+}
+.sponsor--gold { border-top: 4px solid var(--ucsc-gold); }
+.sponsor__name { font-weight: 700; color: var(--ucsc-blue); }
+.sponsor__tier { font-size: 0.8125rem; color: var(--color-muted); }
+.sponsor__link { text-decoration: none; }
+.sponsor img { max-height: 3.5rem; width: auto; }
+
+/* --------------------------------------------------------------------------
+   7. Filters, segmented buttons, search
+   -------------------------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.filters .form-field { flex: 1 1 12rem; margin: 0; }
+.filters .form-field--auto { flex: 0 0 auto; }
+.filter-status { margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--color-muted); }
+
+.segmented {
+  display: inline-flex;
+  border: 2px solid var(--ucsc-blue);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.segmented button {
+  padding: 0.55rem 1rem;
+  border: 0;
+  background: var(--white);
+  color: var(--ucsc-blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.segmented button + button { border-left: 2px solid var(--ucsc-blue); }
+.segmented button[aria-pressed="true"] { background: var(--ucsc-blue); color: var(--white); }
+.segmented button:focus-visible { outline-offset: -4px; outline-color: var(--ucsc-gold); }
+
+/* --------------------------------------------------------------------------
+   8. People (roster and coaches)
+   -------------------------------------------------------------------------- */
+.people-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: var(--space-3); }
+.people-grid li { margin: 0; max-width: none; }
+.coach-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+
+.person-card { position: relative; height: 100%; transition: box-shadow var(--transition), transform var(--transition); }
+.person-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.person-card:focus-within { box-shadow: 0 0 0 3px var(--color-focus); }
+.person-card__media { position: relative; background: var(--gray-050); }
+.person-card__photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.person-card__number {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  min-width: 2.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--ucsc-gold);
+  color: var(--ucsc-blue);
+  font-weight: 700;
+  text-align: center;
+}
+.person-card .card__body { padding: var(--space-3); }
+.person-card__name { margin: 0 0 var(--space-1); font-size: var(--fs-base); }
+.person-card__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ucsc-blue);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+/* The whole card opens the bio */
+.person-card__open::after { content: ""; position: absolute; inset: 0; }
+.person-card__open:focus-visible { outline: none; }
+.person-card .card__meta { margin: 0; }
+.person-card__quote { margin: var(--space-2) 0 0; font-size: var(--fs-sm); font-style: italic; }
+
+.roster-group + .roster-group { margin-top: var(--space-5); }
+.roster-group__count { color: var(--color-muted); font-weight: 400; }
+
+/* --------------------------------------------------------------------------
+   9. Dialogs: bios and game details
+   -------------------------------------------------------------------------- */
+.modal {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--ucsc-gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+}
+.modal::backdrop { background: rgba(0, 20, 40, 0.7); }
+.modal__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 1;
+  margin: var(--space-2);
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--ucsc-blue);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ucsc-blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.modal__body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.modal__body--single { display: block; }
+.modal__body .match-card { border: 0; box-shadow: none; }
+.modal__body .match-card .card__body { padding: 0; }
+.modal__photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.modal__text h2 { margin-top: 0; font-size: var(--fs-h3); }
+
+/* --------------------------------------------------------------------------
+   10. Schedule: season table, calendar, list
+   -------------------------------------------------------------------------- */
+.schedule-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.schedule-toolbar .form-field { margin: 0; min-width: 12rem; }
+.subscribe {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--ucsc-gold);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.subscribe p { margin: 0; }
+.subscribe code { font-size: 0.8125rem; overflow-wrap: anywhere; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+.legend li { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.legend__swatch { width: 1rem; height: 1rem; border-radius: 3px; border: 1px solid var(--gray-200); }
+.legend__swatch--league { background: var(--ucsc-gold); border-color: #d9aa00; }
+.legend__swatch--home { background: var(--ucsc-blue); border-color: var(--ucsc-blue); }
+.legend__swatch--away { background: var(--white); border: 2px solid var(--ucsc-blue); }
+
+/* Season at a glance */
+.season-table { table-layout: fixed; font-size: var(--fs-base); }
+.season-table thead th:first-child { width: 6.5rem; }
+.season-table tbody tr { background: var(--white); }
+.season-table tbody tr:nth-child(even) { background: var(--white); }
+.season-table td,
+.season-table tbody th { padding: var(--space-2); vertical-align: middle; }
+.season-table tr.is-past { opacity: 0.62; }
+.season-table tr.is-past:hover { opacity: 1; }
+.season-table tr.is-next { background: #fff9dc; }
+.season-table tr.is-next th { box-shadow: inset 4px 0 0 var(--ucsc-gold); }
+
+.season-date {
+  display: grid;
+  justify-items: start;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.season-date__month { font-size: var(--fs-sm); color: var(--color-muted); }
+.season-date__day { font-size: 1.375rem; font-weight: 700; color: var(--ucsc-blue); font-variant-numeric: tabular-nums; }
+.season-date__to { font-size: 0.75rem; color: var(--color-muted); }
+.season-date__next {
+  margin-top: var(--space-1);
+  padding: 0 0.375rem;
+  border-radius: 3px;
+  background: var(--ucsc-gold);
+  color: var(--ucsc-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.season-cell { display: table-cell; }
+.season-cell > * + * { margin-top: var(--space-2); }
+.season-cell--club { text-align: center; }
+.season-empty { color: var(--gray-500); }
+
+.season-entry {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 0.125rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--ucsc-blue);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.season-cell--club .season-entry { text-align: center; justify-items: center; border-left-width: 1px; border-top: 4px solid var(--ucsc-blue); }
+.season-entry:hover { box-shadow: var(--shadow-md); border-color: var(--ucsc-blue-medium); }
+.season-entry--away { border-left-style: dashed; }
+.season-entry.is-league { border-left-color: var(--ucsc-gold); background: #fffbea; }
+.season-entry__title { font-weight: 700; color: var(--ucsc-blue); }
+.season-entry__meta { font-size: var(--fs-sm); color: var(--color-muted); }
+.season-entry__flag {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #7a5c00;
+}
+
+@media (max-width: 40rem) {
+  .season-table { font-size: var(--fs-sm); }
+  .season-table thead th:first-child { width: 4rem; }
+  .season-entry { padding: 0.4rem 0.5rem; }
+  .season-entry__flag { position: static; }
+}
+
+/* Calendar grid */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.calendar-nav h3 { margin: 0; }
+.calendar { table-layout: fixed; }
+.calendar thead th { text-align: center; }
+.calendar tbody tr,
+.calendar tbody tr:nth-child(even) { background: none; }
+.calendar td {
+  height: 6.5rem;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.calendar__pad { background: var(--color-bg-alt); }
+.calendar__date { display: block; font-size: var(--fs-sm); font-weight: 700; color: var(--color-muted); }
+.calendar__cell.is-today { box-shadow: inset 0 0 0 3px var(--ucsc-gold); }
+.calendar__cell.is-today .calendar__date { color: var(--ucsc-blue); }
+.calendar__events { display: grid; gap: 0.25rem; margin: 0.25rem 0 0; }
+.calendar__events li { margin: 0; max-width: none; }
+.calendar__event {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--ucsc-blue);
+  border-radius: 3px;
+  background: var(--ucsc-blue);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.calendar__event--womens { background: var(--ucsc-teal); border-color: var(--ucsc-teal); }
+.calendar__event--club { background: var(--ucsc-gold); border-color: #d9aa00; color: var(--ucsc-blue); }
+.calendar__event.is-past { opacity: 0.6; }
+.calendar__event-time { font-weight: 700; margin-right: 0.25rem; }
+.cal-summary { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--color-muted); }
+
+@media (max-width: 40rem) {
+  .calendar td { height: 4rem; }
+  .calendar__event-time { display: none; }
+}
+
+/* Upcoming list */
+.game-month + .game-month { margin-top: var(--space-5); }
+.game-list { display: grid; gap: var(--space-3); }
+.game {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--ucsc-blue);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.game--league { border-left-color: var(--ucsc-gold); }
+.game__date {
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--ucsc-blue);
+  color: var(--white);
+  line-height: 1.1;
+  text-align: center;
+}
+.game__month { font-size: var(--fs-sm); color: var(--ucsc-gold); font-weight: 700; }
+.game__day { font-size: 1.375rem; font-weight: 700; }
+.game__info > * { margin: 0; }
+.game__info > * + * { margin-top: var(--space-1); }
+.game__title { font-size: var(--fs-lg); }
+.game__venue { font-size: var(--fs-sm); color: var(--color-muted); }
+.game .game-actions { margin: 0; justify-content: end; }
+
+@media (max-width: 48rem) {
+  .game { grid-template-columns: 4rem minmax(0, 1fr); }
+  .game .game-actions { grid-column: 1 / -1; justify-content: start; }
+}
+
+/* Results table */
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sort-button::after { content: "↕"; opacity: 0.6; font-size: 0.85em; }
+th[aria-sort="ascending"] .sort-button::after { content: "↑"; opacity: 1; }
+th[aria-sort="descending"] .sort-button::after { content: "↓"; opacity: 1; }
+.sort-button:focus-visible { outline-color: var(--ucsc-gold); }
+.score-cell { font-weight: 700; white-space: nowrap; }
+.cell-meta { display: block; font-size: 0.8125rem; color: var(--color-muted); }
+tbody tr:nth-child(even) .cell-meta { color: var(--color-muted); }
+
+.record-summary { margin-bottom: var(--space-4); }
+.record__title { font-size: var(--fs-lg); margin: 0 0 var(--space-3); }
+.record {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+}
+.record__item {
+  display: grid;
+  gap: 0.125rem;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.record__item--total { border-top: 4px solid var(--ucsc-gold); }
+.record__label { font-size: var(--fs-sm); font-weight: 700; color: var(--color-muted); }
+.record__value { font-size: 1.75rem; font-weight: 700; color: var(--ucsc-blue); font-variant-numeric: tabular-nums; }
+.record__detail { font-size: var(--fs-sm); }
+
+/* --------------------------------------------------------------------------
+   11. Gallery and lightbox
+   -------------------------------------------------------------------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery__item { margin: 0; max-width: none; }
+.gallery figure { margin: 0; }
+.gallery__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--gray-050);
+  cursor: zoom-in;
+}
+.gallery__open img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.gallery__open:hover img { transform: scale(1.04); }
+.gallery figcaption { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--gray-800); }
+.gallery__tags { display: block; color: var(--color-muted); font-size: 0.8125rem; }
+
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 12, 24, 0.96);
+  color: var(--white);
+}
+.lightbox::backdrop { background: rgba(0, 12, 24, 0.9); }
+.lightbox__stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  height: 100%;
+  padding: 3.5rem var(--space-3) var(--space-3);
+}
+.lightbox__media { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+.lightbox__media picture { display: contents; }
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.lightbox__caption { margin-top: var(--space-3); text-align: center; color: #e3ecf4; }
+.lightbox__counter { display: block; font-size: var(--fs-sm); color: #b9c7d4; }
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ucsc-blue);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__btn:focus-visible { outline: 3px solid var(--ucsc-gold); outline-offset: 3px; }
+.lightbox__close { top: var(--space-3); right: var(--space-3); }
+.lightbox__prev { left: var(--space-3); top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: var(--space-3); top: 50%; transform: translateY(-50%); }
+
+/* --------------------------------------------------------------------------
+   12. Donate: tiers, payment options, sponsorship
+   -------------------------------------------------------------------------- */
+.give {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--ucsc-gold);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+.tier { position: relative; }
+.tier input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.tier label {
+  display: grid;
+  gap: var(--space-1);
+  height: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.tier label:hover { border-color: var(--ucsc-blue-medium); }
+.tier input:checked + label {
+  border-color: var(--ucsc-blue);
+  background: #eef5fb;
+  box-shadow: inset 0 0 0 1px var(--ucsc-blue);
+}
+.tier input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.tier__amount { font-size: 1.5rem; font-weight: 700; color: var(--ucsc-blue); }
+.tier__impact { font-size: var(--fs-sm); }
+.gift-impact { font-weight: 500; color: var(--ucsc-blue); min-height: 1.6em; }
+.give-button { font-size: var(--fs-lg); padding: 0.9rem 2rem; }
+.give-note { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--color-muted); }
+.custom-amount { max-width: 14rem; }
+.input-prefix { position: relative; }
+.input-prefix span {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+}
+.input-prefix input { padding-left: 1.75rem; }
+
+.pay-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.pay-option { margin: 0; max-width: none; }
+.pay-option address { font-style: normal; }
+.qr {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.qr img,
+.qr canvas { display: block; width: 160px; height: 160px; }
+
+.package { margin: 0; max-width: none; }
+.package__amount { font-size: 1.75rem; font-weight: 700; color: var(--ucsc-blue); margin-bottom: var(--space-2); }
+.package__amount span { font-size: var(--fs-sm); font-weight: 400; color: var(--color-muted); }
+.package ul { padding-left: 1.25rem; font-size: var(--fs-sm); }
+
+/* FAQ */
+.faq { display: grid; gap: var(--space-2); }
+.faq details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.faq summary {
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  color: var(--ucsc-blue);
+  cursor: pointer;
+}
+.faq details[open] summary { border-bottom: 1px solid var(--color-border); }
+.faq details > :not(summary) { margin: var(--space-3) var(--space-4); }
+
+/* --------------------------------------------------------------------------
+   13. About, teams, history
+   -------------------------------------------------------------------------- */
+.values .card__body h3 { margin-top: 0; }
+.team-card .card__image { aspect-ratio: 16 / 9; }
+.team-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.team-grid > li { margin: 0; max-width: none; }
+
+.practice-list { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.practice {
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3);
+  border-left: 4px solid var(--ucsc-gold);
+  background: var(--white);
+}
+.practice h4 { margin: 0 0 var(--space-1); }
+.practice p { margin: 0; }
+
+.scoring { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-3); }
+.scoring div {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.scoring dt { font-weight: 700; color: var(--ucsc-blue); }
+.scoring dd { margin: 0; font-size: 2rem; font-weight: 700; color: var(--ucsc-blue); line-height: 1.1; }
+.scoring dd span { display: block; font-size: var(--fs-sm); font-weight: 400; color: var(--color-muted); }
+
+.steps-list { counter-reset: step; list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+.steps-list li {
+  counter-increment: step;
+  position: relative;
+  max-width: 60ch;
+  margin: 0;
+  padding-left: 3rem;
+}
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--ucsc-gold);
+  color: var(--ucsc-blue);
+  font-weight: 700;
+}
+
+/* Titles */
+.titles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.title-card { margin: 0; max-width: none; border-top: 4px solid var(--gray-200); }
+.title-card--champion { border-top-color: var(--ucsc-gold); background: linear-gradient(180deg, #fff8d6 0, var(--white) 6rem); }
+.title-card--runner-up { border-top-color: var(--ucsc-blue-medium); }
+.title-card__year { margin: 0; font-size: 2.25rem; font-weight: 700; line-height: 1; color: var(--ucsc-blue); }
+.title-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.title-card--champion .badge--level { background: var(--ucsc-gold); color: var(--ucsc-blue); border-color: #d9aa00; }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6.25rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 3px;
+  background: var(--gray-200);
+}
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: none;
+  margin: 0;
+  padding-bottom: var(--space-5);
+}
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(6.25rem - 0.4rem);
+  top: 0.45rem;
+  width: calc(0.8rem + 3px);
+  height: calc(0.8rem + 3px);
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--ucsc-blue);
+}
+.timeline__item.is-highlight::before { background: var(--ucsc-gold); border-color: var(--ucsc-gold); }
+.timeline__year { margin: 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ucsc-blue); text-align: right; }
+.timeline__body h3 { margin: 0; font-size: var(--fs-lg); }
+.timeline__body p { margin: var(--space-1) 0 0; }
+.timeline__item.is-highlight .timeline__body {
+  padding: var(--space-3);
+  margin-top: calc(-1 * var(--space-3));
+  border-radius: var(--radius);
+  background: #fff8d6;
+}
+
+@media (max-width: 36rem) {
+  .timeline::before { left: 0.4rem; }
+  .timeline__item { grid-template-columns: 1fr; gap: var(--space-1); padding-left: 2rem; }
+  .timeline__item::before { left: 0; }
+  .timeline__year { text-align: left; }
+}
+
+/* --------------------------------------------------------------------------
+   14. Social links
+   -------------------------------------------------------------------------- */
+.social { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.social li { margin: 0; max-width: none; }
+.social__link { display: inline-flex; align-items: center; gap: var(--space-2); }
+.social__icon { width: 1.25rem; height: 1.25rem; }
+
+.social--cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: var(--space-3); }
+.social--cards .social__link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ucsc-blue);
+  text-decoration: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.social--cards .social__link:hover { border-color: var(--ucsc-blue); box-shadow: var(--shadow-md); }
+.social--cards .social__icon { width: 2rem; height: 2rem; }
+.social__text { display: grid; }
+.social__label { font-weight: 700; }
+.social__handle { font-size: var(--fs-sm); color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   15. Map (Visit page)
+   -------------------------------------------------------------------------- */
+.map {
+  height: 26rem;
+  z-index: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--gray-050);
+}
+.map--fallback { display: grid; place-items: center; height: auto; padding: var(--space-4); }
+.map:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.map-pin span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 2px;
+  border: 3px solid var(--ucsc-blue);
+  border-radius: 50% 50% 50% 0;
+  background: var(--ucsc-gold);
+  transform: rotate(-45deg);
+  box-shadow: var(--shadow-sm);
+}
+.leaflet-container a { color: var(--ucsc-blue-medium); }
+.directions-list { display: grid; gap: var(--space-4); }
+.directions-list h3 { margin-top: 0; font-size: var(--fs-lg); }
+
+/* --------------------------------------------------------------------------
+   16. Footer
+   -------------------------------------------------------------------------- */
+.sponsor-strip {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.sponsor-strip h2 { color: var(--ucsc-gold); font-size: var(--fs-base); }
+.sponsor-strip .sponsor { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.2); min-height: 4rem; }
+.sponsor-strip .sponsor__name { color: var(--white); }
+.sponsor-strip .sponsor__tier { color: #c9d8e6; }
+.sponsor-strip__cta { margin: var(--space-3) 0 0; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+.footer-brand img { height: 5rem; width: auto; margin-bottom: var(--space-3); }
+.footer-brand p { color: #dbe6f0; }
+.site-footer p,
+.site-footer li { color: #dbe6f0; }
+.site-footer li + li { margin-top: var(--space-2); }
+.site-footer .social li + li { margin-top: 0; }
+.site-footer :focus-visible { outline-color: var(--ucsc-gold); }
+.footer-disclaimer {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #c9d8e6;
+  max-width: none;
+}
+.footer-disclaimer p { color: #c9d8e6; max-width: 80ch; }
+
+/* 404 */
+.not-found { text-align: center; }
+.not-found img { margin: 0 auto var(--space-4); height: 8rem; width: auto; }
+.not-found p { margin-inline: auto; }
+.not-found .button-row { justify-content: center; }
+
+@media print {
+  .sample-notice,
+  .nav-toggle,
+  .sponsor-strip,
+  .lightbox,
+  .modal { display: none !important; }
+}

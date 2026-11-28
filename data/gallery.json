@@ -1,0 +1,100 @@
+{
+  "photos": [
+    {
+      "src": "res/DSC09009.jpg",
+      "optimized": "dsc09009",
+      "width": 2048,
+      "height": 1638,
+      "alt": "A UC Santa Cruz player in a gold jersey carries the ball past two diving defenders",
+      "caption": "Breaking the line on match day.",
+      "team": "mens",
+      "season": "2025–26",
+      "event": "Match day",
+      "featured": true
+    },
+    {
+      "src": "res/DSC03656.jpg",
+      "optimized": "dsc03656",
+      "width": 2048,
+      "height": 1638,
+      "alt": "Muddy players in gold Banana Slugs jerseys walk together with arms around each other's shoulders",
+      "caption": "Arm in arm after a hard-fought match.",
+      "team": "mens",
+      "season": "2025–26",
+      "event": "Match day",
+      "featured": true
+    },
+    {
+      "src": "res/DSC04705.jpg",
+      "optimized": "dsc04705",
+      "width": 2048,
+      "height": 1638,
+      "alt": "Players in matching dark training shirts stand in a wide circle with arms linked around a rugby ball",
+      "caption": "Linking up before training.",
+      "team": "club",
+      "season": "2025–26",
+      "event": "Training",
+      "featured": true
+    },
+    {
+      "src": "res/DSC04915.jpg",
+      "optimized": "dsc04915",
+      "width": 2048,
+      "height": 1638,
+      "alt": "A player in a gold bib wraps up a ball carrier in a contact drill as a teammate watches",
+      "caption": "Tackle technique in a contact drill.",
+      "team": "club",
+      "season": "2025–26",
+      "event": "Training",
+      "featured": true
+    },
+    {
+      "src": "res/DSC04707.jpg",
+      "optimized": "dsc04707",
+      "width": 2048,
+      "height": 1638,
+      "alt": "A player holds up a rugby ball while teammates line up for a passing drill",
+      "caption": "Passing drills on a sunny afternoon.",
+      "team": "club",
+      "season": "2025–26",
+      "event": "Training",
+      "featured": false
+    },
+    {
+      "src": "res/DSC00169.jpg",
+      "optimized": "dsc00169",
+      "width": 2048,
+      "height": 1638,
+      "alt": "Players and coaches gather in a huddle on a grass field before training",
+      "caption": "Coaches bring the squad together.",
+      "team": "club",
+      "season": "2025–26",
+      "event": "Training",
+      "featured": false
+    },
+    {
+      "src": "res/DSC03583.jpg",
+      "optimized": "dsc03583",
+      "width": 2048,
+      "height": 1638,
+      "alt": "Three UC Santa Cruz rugby coaches in navy polo shirts watch play from the sideline",
+      "caption": "The coaching staff on the sideline.",
+      "team": "club",
+      "season": "2025–26",
+      "event": "Match day",
+      "featured": false
+    },
+    {
+      "src": "res/Men_s_Club_Rugby_Banner_-_GoSlugs.jpg",
+      "optimized": "men-s-club-rugby-banner-goslugs",
+      "width": 2000,
+      "height": 1135,
+      "alt": "The UC Santa Cruz men's rugby squad and coaches pose in three rows for a team photo",
+      "caption": "Men's squad team photo.",
+      "team": "mens",
+      "season": "2025–26",
+      "event": "Team photos",
+      "featured": false
+    }
+  ]
+}

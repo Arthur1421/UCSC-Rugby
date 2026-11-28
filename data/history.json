@@ -1,0 +1,132 @@
+{
+  "titles": [
+    {
+      "year": "2006",
+      "program": "womens",
+      "level": "champion",
+      "title": "Division II national champions",
+      "detail": "The women's side won the DII Collegiate 15s National Championship, the first national title in club history.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2007",
+      "program": "womens",
+      "level": "runner-up",
+      "title": "Division II national runners-up",
+      "detail": "Back in the national final a year later, taking silver at the DII Women's Rugby National Championship.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2010",
+      "program": "womens",
+      "level": "finish",
+      "title": "Division II Final Four",
+      "detail": "A national semifinal run.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2013",
+      "program": "womens",
+      "level": "finish",
+      "title": "Division II Elite Eight",
+      "detail": "A national quarterfinal run, capping years of steady contention.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2022",
+      "program": "womens",
+      "level": "runner-up",
+      "title": "Pacific Western runners-up",
+      "detail": "Beat Santa Clara in the first round of the playoffs and finished second at the Pacific Western Championship, the best finish since 2007.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2023",
+      "program": "mens",
+      "level": "finish",
+      "title": "Promoted to D1A",
+      "detail": "The men's side reached D1A, the top tier of college rugby, for the first time and finished its first season in the California Conference.",
+      "source": "https://news.ucsc.edu/2023/04/mens-rugby-2023/"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1967",
+      "program": "mens",
+      "title": "Rugby arrives at UC Santa Cruz",
+      "text": "Rugby is the first sport on the new campus. Physics professors Ron Ruby and David Dorfan invite students to play and coach the first teams. Dan Porter is among the founding players.",
+      "source": "https://news.ucsc.edu/2023/04/mens-rugby-2023/"
+    },
+    {
+      "year": "1979",
+      "program": "womens",
+      "title": "The women's club is founded",
+      "text": "The Women's Rugby Football Club starts with roughly six players. Martha Brown is its first captain.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "1984–87",
+      "program": "womens",
+      "title": "A future U.S. international",
+      "text": "Nancy Breen Levonian plays for and coaches the women's team. She joins the U.S. Women's National Team in 1989.",
+      "source": "https://www.slugrugby.com/hall-of-fame"
+    },
+    {
+      "year": "2006",
+      "program": "womens",
+      "title": "National champions",
+      "text": "The women win the Division II Collegiate 15s National Championship.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/",
+      "highlight": true
+    },
+    {
+      "year": "2007",
+      "program": "womens",
+      "title": "Back to the final",
+      "text": "A second straight national final ends in silver.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2010–13",
+      "program": "womens",
+      "title": "Staying in the national picture",
+      "text": "A Final Four run in 2010 and an Elite Eight run in 2013.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2022",
+      "program": "womens",
+      "title": "Pacific Western runners-up",
+      "text": "The women reach the Pacific Western Championship match for the first time since 2007.",
+      "source": "https://news.ucsc.edu/2022/06/womens-rugby/"
+    },
+    {
+      "year": "2023",
+      "program": "mens",
+      "title": "First season in D1A",
+      "text": "The men complete their first season at the top level of college rugby, with wins over UC Davis and UC Santa Barbara in the California Conference. Captain Jackson Zabierek becomes the first UC Santa Cruz alumnus selected in the Major League Rugby Collegiate Draft.",
+      "source": "https://news.ucsc.edu/2023/04/mens-rugby-2023/",
+      "highlight": true
+    },
+    {
+      "year": "2026–27",
+      "program": "club",
+      "title": "This season",
+      "text": "Men's A- and B-sides in the D1A California Conference and the women's A- and B-sides in league play, with a spring tour and playoffs ahead.",
+      "link": { "href": "schedule.html", "label": "See the schedule" }
+    }
+  ],
+  "sources": [
+    { "label": "UC Santa Cruz News: women's rugby (June 2022)", "url": "https://news.ucsc.edu/2022/06/womens-rugby/" },
+    { "label": "UC Santa Cruz News: men's rugby (April 2023)", "url": "https://news.ucsc.edu/2023/04/mens-rugby-2023/" },
+    { "label": "Black & Gold Society Hall of Fame", "url": "https://www.slugrugby.com/hall-of-fame" }
+  ],
+  "toConfirm": [
+    "Duncan Graham as a 1967 founder (not found in sources)",
+    "Women's 18–2 record against Division II teams, 2004–06",
+    "2006 final details: Plymouth State, 22–10, Steuber Rugby Stadium, undefeated season, coach Alex McKenzie",
+    "Men's 2022 record (10–2–1), conference runner-up finish, and tie for fifth at USA Rugby Collegiate 7s",
+    "Women's move to Division I Pacific Mountain conference",
+    "Year of the men's promotion to D1A (sources confirm the 2023 inaugural D1A season)"
+  ]
+}

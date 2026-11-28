@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster and coaches | UC Santa Cruz Rugby</title>
+<meta name="description" content="Meet the UC Santa Cruz Rugby coaches and players on the men&#x27;s and women&#x27;s A-side and B-side.">
+<meta name="theme-color" content="#003c6c">
+<link rel="canonical" href="https://arthur1421.github.io/UCSC-Rugby/roster.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UC Santa Cruz Rugby">
+<meta property="og:title" content="Roster and coaches | UC Santa Cruz Rugby">
+<meta property="og:description" content="Meet the UC Santa Cruz Rugby coaches and players on the men&#x27;s and women&#x27;s A-side and B-side.">
+<meta property="og:url" content="https://arthur1421.github.io/UCSC-Rugby/roster.html">
+<meta property="og:image" content="https://arthur1421.github.io/UCSC-Rugby/res/optimized/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles/UCSCstyle.css">
+<link rel="stylesheet" href="styles/site-extras.css">
+
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/roster.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="site-logo" href="index.html">
+      <img src="assets/optimized/ucsc-rfc-crest-96.png" width="65" height="96" alt="">
+      <span>UC Santa Cruz Rugby</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="about.html">About</a></li><li><a href="history.html">History</a></li><li><a href="teams.html">Teams</a></li><li><a href="roster.html" aria-current="page">Roster</a></li><li><a href="schedule.html">Schedule</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="visit.html">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="button button--gold header-donate" href="donate.html">Donate</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><div class="container"><p class="notice">Schedules, rosters, and photos on this page need JavaScript. Please turn it on to see them.</p></div></noscript>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Meet the team</p>
+    <h1>Roster and coaches</h1>
+    <p>Coaches first, then players by team. Select anyone to read their full bio.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="roster-tools-title">
+  <div class="container">
+    <h2 id="roster-tools-title" class="visually-hidden">Filter the roster</h2>
+    <form id="roster-form" class="filters" role="search">
+      <div class="form-field">
+        <label for="roster-filter">Team</label>
+        <select id="roster-filter"><option value="all">All teams</option></select>
+      </div>
+      <div class="form-field">
+        <label for="roster-search">Search by name</label>
+        <input id="roster-search" type="search" autocomplete="off" placeholder="Start typing a name">
+      </div>
+    </form>
+    <p id="roster-count" class="filter-status" role="status" aria-live="polite"></p>
+
+    <h2>Coaches</h2>
+    <ul id="coach-grid" class="grid people-grid coach-grid list-plain"></ul>
+    <p id="coach-empty" class="notice" hidden>No coaches match your filters.</p>
+
+    <h2 class="roster-players-title">Players</h2>
+    <div id="player-groups"><p class="loading">Loading the roster…</p></div>
+    <p id="player-empty" class="notice" hidden>No players match your filters.</p>
+  </div>
+</section>
+
+<dialog id="person-dialog" class="modal" aria-labelledby="person-dialog-title">
+  <button type="button" id="person-dialog-close" class="modal__close">Close<span class="visually-hidden"> bio</span></button>
+  <div id="person-dialog-body" class="modal__body"></div>
+</dialog>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <section class="sponsor-strip" aria-labelledby="footer-sponsors-title">
+      <h2 id="footer-sponsors-title">Thank you to our sponsors</h2>
+      <ul class="sponsor-list" id="footer-sponsors"></ul>
+      <p class="sponsor-strip__cta"><a href="donate.html#sponsor">Become a sponsor</a></p>
+    </section>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/optimized/ucsc-rfc-crest-192.png" width="130" height="192" alt="UCSC RFC crest, established 1967" loading="lazy">
+        <p>Student-run rugby at UC Santa Cruz since 1967. Men's and women's teams, all experience levels welcome.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul class="list-plain">
+          <li><a href="about.html#join">Join the team</a></li>
+          <li><a href="schedule.html">Schedule and results</a></li>
+          <li><a href="history.html">History and titles</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="visit.html">Directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="list-plain">
+          <li><a href="mailto:team@example.com" data-site-email>team@example.com</a></li>
+          <li><a href="https://www.slugrugby.com/" target="_blank" rel="noopener">Alumni: Black &amp; Gold Society alumni site<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div id="footer-social">
+        <h2>Follow us</h2>
+        <ul class="list-plain social social--footer"><li><a href="https://www.instagram.com/ucscmensrugby/" target="_blank" rel="noopener" class="social__link social__link--instagram"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></span><span class="social__text"><span class="social__label">Men&#x27;s rugby on Instagram</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/ucscwomensrugby/" target="_blank" rel="noopener" class="social__link social__link--instagram"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></span><span class="social__text"><span class="social__label">Women&#x27;s rugby on Instagram</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/groups/130515466974152/" target="_blank" rel="noopener" class="social__link social__link--facebook"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></span><span class="social__text"><span class="social__label">Men&#x27;s rugby on Facebook</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/groups/22906861513/" target="_blank" rel="noopener" class="social__link social__link--facebook"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></span><span class="social__text"><span class="social__label">Alumni on Facebook</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/groups/13381035/" target="_blank" rel="noopener" class="social__link social__link--linkedin"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></span><span class="social__text"><span class="social__label">Alumni on LinkedIn</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <p>UC Santa Cruz Rugby is a student-run club sports program. It is not a varsity program of, and is not endorsed by, the University of California, Santa Cruz. [CONFIRM wording with UC Santa Cruz Club Sports.]</p>
+      <p>© <span data-year>2026</span> UC Santa Cruz Rugby Football Club</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

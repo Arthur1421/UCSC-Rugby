@@ -1,0 +1,797 @@
+{
+  "coaches": [
+    {
+      "id": "coach-sanford",
+      "name": "Coach Sanford",
+      "role": "Head coach, men's teams [CONFIRM full name and role]",
+      "gender": "men",
+      "teams": [
+        "mens-a-side",
+        "mens-b-side"
+      ],
+      "photo": "res/optimized/coach-sanford.webp",
+      "quote": "[CONFIRM: a short quote from the coach, up to 200 characters.]",
+      "bio": "[CONFIRM: coaching background, playing history, and how long they have coached at UC Santa Cruz.]"
+    },
+    {
+      "id": "coach-hall",
+      "name": "Coach Hall",
+      "role": "Assistant coach [CONFIRM full name and role]",
+      "gender": "men",
+      "teams": [
+        "mens-a-side",
+        "mens-b-side"
+      ],
+      "photo": "res/optimized/coach-hall.webp",
+      "quote": "[CONFIRM: a short quote from the coach, up to 200 characters.]",
+      "bio": "[CONFIRM: coaching background, playing history, and how long they have coached at UC Santa Cruz.]"
+    },
+    {
+      "id": "coach-womens",
+      "name": "[CONFIRM: women's head coach]",
+      "role": "Head coach, women's teams",
+      "gender": "women",
+      "teams": [
+        "womens-a-side",
+        "womens-b-side"
+      ],
+      "photo": "",
+      "quote": "",
+      "bio": "[CONFIRM: coaching background.]"
+    }
+  ],
+  "players": [
+    {
+      "id": "a-side-01",
+      "name": "A-side player 01",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-01.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-02",
+      "name": "A-side player 02",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-02.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-03",
+      "name": "A-side player 03",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-03.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-04",
+      "name": "A-side player 04",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-04.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-05",
+      "name": "A-side player 05",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-05.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-06",
+      "name": "A-side player 06",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-06.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-07",
+      "name": "A-side player 07",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-07.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-08",
+      "name": "A-side player 08",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-08.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-09",
+      "name": "A-side player 09",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-09.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-10",
+      "name": "A-side player 10",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-10.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-11",
+      "name": "A-side player 11",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-11.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-12",
+      "name": "A-side player 12",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-12.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-13",
+      "name": "A-side player 13",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-13.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-14",
+      "name": "A-side player 14",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-14.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-15",
+      "name": "A-side player 15",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-15.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-16",
+      "name": "A-side player 16",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-16.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-17",
+      "name": "A-side player 17",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-17.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-18",
+      "name": "A-side player 18",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-18.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-19",
+      "name": "A-side player 19",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-19.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-20",
+      "name": "A-side player 20",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-20.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "a-side-21",
+      "name": "A-side player 21",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-a-side"
+      ],
+      "photo": "res/roster/a-side/player-21.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-01",
+      "name": "B-side player 01",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-01.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-02",
+      "name": "B-side player 02",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-02.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-03",
+      "name": "B-side player 03",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-03.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-04",
+      "name": "B-side player 04",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-04.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-05",
+      "name": "B-side player 05",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-05.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-06",
+      "name": "B-side player 06",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-06.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-07",
+      "name": "B-side player 07",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-07.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-08",
+      "name": "B-side player 08",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-08.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-09",
+      "name": "B-side player 09",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-09.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-10",
+      "name": "B-side player 10",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-10.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-11",
+      "name": "B-side player 11",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-11.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-12",
+      "name": "B-side player 12",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-12.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-13",
+      "name": "B-side player 13",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-13.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-14",
+      "name": "B-side player 14",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-14.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-15",
+      "name": "B-side player 15",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-15.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-16",
+      "name": "B-side player 16",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-16.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-17",
+      "name": "B-side player 17",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-17.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "b-side-18",
+      "name": "B-side player 18",
+      "number": null,
+      "position": "",
+      "year": "",
+      "major": "",
+      "hometown": "",
+      "gender": "men",
+      "teams": [
+        "mens-b-side"
+      ],
+      "photo": "res/roster/b-side/player-18.webp",
+      "quote": "",
+      "bio": "[CONFIRM: player name, jersey number, position, class year, and a short bio.]"
+    },
+    {
+      "id": "sample-player-i",
+      "name": "Sample Player I",
+      "number": 8,
+      "position": "Number 8",
+      "year": "Fourth-year",
+      "major": "Sociology",
+      "hometown": "Long Beach, Calif.",
+      "gender": "women",
+      "teams": [
+        "womens-a-side"
+      ],
+      "photo": "",
+      "quote": "This team taught me to be loud, brave, and kind at the same time.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-j",
+      "name": "Sample Player J",
+      "number": 3,
+      "position": "Prop",
+      "year": "Second-year",
+      "major": "Film and Digital Media",
+      "hometown": "Salinas, Calif.",
+      "gender": "women",
+      "teams": [
+        "womens-a-side"
+      ],
+      "photo": "",
+      "quote": "Every body type has a place on a rugby pitch.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-k",
+      "name": "Sample Player K",
+      "number": 12,
+      "position": "Center",
+      "year": "Third-year",
+      "major": "Business Management Economics",
+      "hometown": "Reno, Nev.",
+      "gender": "women",
+      "teams": [
+        "womens-a-side"
+      ],
+      "photo": "",
+      "quote": "I tried one practice to see what it was like. That was three years ago.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-l",
+      "name": "Sample Player L",
+      "number": 4,
+      "position": "Lock",
+      "year": "First-year",
+      "major": "Biology",
+      "hometown": "Riverside, Calif.",
+      "gender": "women",
+      "teams": [
+        "womens-a-side"
+      ],
+      "photo": "",
+      "quote": "Rugby is the most welcoming sport I've played.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-m",
+      "name": "Sample Player M",
+      "number": 9,
+      "position": "Scrum-half",
+      "year": "Fourth-year",
+      "major": "Linguistics",
+      "hometown": "Santa Rosa, Calif.",
+      "gender": "women",
+      "teams": [
+        "womens-b-side"
+      ],
+      "photo": "",
+      "quote": "Quick hands, quick feet, quick laugh.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-n",
+      "name": "Sample Player N",
+      "number": 14,
+      "position": "Wing",
+      "year": "Second-year",
+      "major": "Cognitive Science",
+      "hometown": "Chico, Calif.",
+      "gender": "women",
+      "teams": [
+        "womens-b-side"
+      ],
+      "photo": "",
+      "quote": "Sevens is chess at a sprint.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-o",
+      "name": "Sample Player O",
+      "number": 6,
+      "position": "Flanker",
+      "year": "Third-year",
+      "major": "Anthropology",
+      "hometown": "Monterey, Calif.",
+      "gender": "women",
+      "teams": [
+        "womens-b-side"
+      ],
+      "photo": "",
+      "quote": "Muddy cleats, full heart.",
+      "bio": "Sample bio. Replace before launch."
+    },
+    {
+      "id": "sample-player-p",
+      "name": "Sample Player P",
+      "number": 10,
+      "position": "Fly-half",
+      "year": "Graduate student",
+      "major": "Education",
+      "hometown": "Honolulu, Hawaii",
+      "gender": "women",
+      "teams": [
+        "womens-b-side"
+      ],
+      "photo": "",
+      "quote": "Rugby gave me a family 2,000 miles from home.",
+      "bio": "Sample bio. Replace before launch."
+    }
+  ]
+}

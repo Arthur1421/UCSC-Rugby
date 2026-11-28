@@ -1,0 +1,97 @@
+{
+  "currentSeason": "2026–27",
+  "teams": [
+    {
+      "id": "mens-a-side",
+      "name": "Men's A-side",
+      "gender": "men",
+      "category": "A-side",
+      "level": "D1A, California Conference",
+      "season": "Fall and spring: October–May",
+      "coach": "Coach Sanford [CONFIRM]",
+      "captains": [
+        "[CONFIRM]"
+      ],
+      "practice": "[CONFIRM: practice days and times]",
+      "venue": "home",
+      "blurb": "Our first fifteen. Plays the full league schedule, with most home kickoffs at 1 p.m.",
+      "photo": {
+        "src": "res/Men_s_Club_Rugby_Banner_-_GoSlugs.jpg",
+        "optimized": "men-s-club-rugby-banner-goslugs",
+        "width": 2000,
+        "height": 1135,
+        "alt": "The UC Santa Cruz men's rugby squad and coaches pose in three rows for a team photo"
+      },
+      "program": "mens"
+    },
+    {
+      "id": "mens-b-side",
+      "name": "Men's B-side",
+      "gender": "men",
+      "category": "B-side",
+      "level": "D1A, California Conference (B-side) [CONFIRM]",
+      "season": "Fall and spring: October–May",
+      "coach": "Coach Sanford [CONFIRM]",
+      "captains": [
+        "[CONFIRM]"
+      ],
+      "practice": "[CONFIRM: practice days and times]",
+      "venue": "home",
+      "blurb": "Match minutes for every player, usually kicking off right after the A-side. This is where new players learn the game and push for A-side spots.",
+      "photo": {
+        "src": "res/DSC03656.jpg",
+        "optimized": "dsc03656",
+        "width": 2048,
+        "height": 1638,
+        "alt": "Muddy players in gold Banana Slugs jerseys walk together with arms around each other's shoulders"
+      },
+      "program": "mens"
+    },
+    {
+      "id": "womens-a-side",
+      "name": "Women's A-side",
+      "gender": "women",
+      "category": "A-side",
+      "level": "[CONFIRM: division and conference]",
+      "season": "Fall and spring: October–May",
+      "coach": "[CONFIRM: head coach name]",
+      "captains": [
+        "[CONFIRM]"
+      ],
+      "practice": "[CONFIRM: practice days and times]",
+      "venue": "home",
+      "blurb": "Our first fifteen. Plays the full league schedule, with home kickoffs at 10 a.m. this spring.",
+      "photo": {
+        "src": "res/DSC00169.jpg",
+        "optimized": "dsc00169",
+        "width": 2048,
+        "height": 1638,
+        "alt": "Players and coaches gather in a huddle on a grass field before training"
+      },
+      "program": "womens"
+    },
+    {
+      "id": "womens-b-side",
+      "name": "Women's B-side",
+      "gender": "women",
+      "category": "B-side",
+      "level": "Development side [CONFIRM]",
+      "season": "Fall and spring: October–May",
+      "coach": "[CONFIRM: head coach name]",
+      "captains": [
+        "[CONFIRM]"
+      ],
+      "practice": "[CONFIRM: practice days and times]",
+      "venue": "home",
+      "blurb": "A welcoming place to learn the game, with its own matches right after the A-side.",
+      "photo": {
+        "src": "res/DSC04707.jpg",
+        "optimized": "dsc04707",
+        "width": 2048,
+        "height": 1638,
+        "alt": "A player holds up a rugby ball while teammates line up for a passing drill"
+      },
+      "program": "womens"
+    }
+  ]
+}

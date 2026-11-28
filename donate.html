@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate | UC Santa Cruz Rugby</title>
+<meta name="description" content="Support UC Santa Cruz Rugby. Your gift buys equipment, gets the team to tournaments, and covers dues for players who need help.">
+<meta name="theme-color" content="#003c6c">
+<link rel="canonical" href="https://arthur1421.github.io/UCSC-Rugby/donate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UC Santa Cruz Rugby">
+<meta property="og:title" content="Donate | UC Santa Cruz Rugby">
+<meta property="og:description" content="Support UC Santa Cruz Rugby. Your gift buys equipment, gets the team to tournaments, and covers dues for players who need help.">
+<meta property="og:url" content="https://arthur1421.github.io/UCSC-Rugby/donate.html">
+<meta property="og:image" content="https://arthur1421.github.io/UCSC-Rugby/res/optimized/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles/UCSCstyle.css">
+<link rel="stylesheet" href="styles/site-extras.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/donate.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="site-logo" href="index.html">
+      <img src="assets/optimized/ucsc-rfc-crest-96.png" width="65" height="96" alt="">
+      <span>UC Santa Cruz Rugby</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="about.html">About</a></li><li><a href="history.html">History</a></li><li><a href="teams.html">Teams</a></li><li><a href="roster.html">Roster</a></li><li><a href="schedule.html">Schedule</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="visit.html">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="button button--gold header-donate" href="donate.html" aria-current="page">Donate</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><div class="container"><p class="notice">Schedules, rosters, and photos on this page need JavaScript. Please turn it on to see them.</p></div></noscript>
+
+<section class="page-hero page-hero--split">
+  <div class="container">
+    <div>
+      <p class="eyebrow">Support the Slugs</p>
+      <h1>Keep the Slugs on the pitch</h1>
+      <p>UC Santa Cruz Rugby is run by students, for students. We cover most of our own costs: coaching, equipment, field fees, referees, and travel to away matches and tournaments.</p>
+      <p>Your gift means a first-year who has never held a rugby ball can pull on a jersey, a team can travel to the tournament it earned, and no one sits out because they can't afford dues.</p>
+      <div class="button-row"><a class="button button--gold" href="#give">Give now</a><a class="button button--light" href="#sponsor">Sponsor the team</a></div>
+    </div>
+    <picture><source type="image/webp" srcset="res/optimized/dsc03656-480.webp 480w, res/optimized/dsc03656-960.webp 960w, res/optimized/dsc03656-1600.webp 1600w" sizes="(min-width: 48rem) 34rem, 100vw"><img src="res/DSC03656.jpg" width="2048" height="1638" alt="Muddy players in gold Banana Slugs jerseys walk together with arms around each other&#x27;s shoulders" loading="eager" decoding="async"></picture>
+  </div>
+</section>
+
+<section class="section" id="give" aria-labelledby="give-title">
+  <div class="container split split--top">
+    <div>
+      <span class="accent-bar" aria-hidden="true"></span>
+      <h2 id="give-title">Make a gift</h2>
+      <form id="give-form" class="give">
+        <fieldset id="tier-options" class="tiers"></fieldset>
+        <div id="custom-field" class="form-field custom-amount" hidden>
+          <label for="custom-amount">Amount in dollars</label>
+          <div class="input-prefix"><span aria-hidden="true">$</span><input id="custom-amount" type="number" min="1" step="1" inputmode="numeric"></div>
+        </div>
+        <p id="gift-impact" class="gift-impact" aria-live="polite"></p>
+        <a id="give-button" class="button button--gold give-button" target="_blank" rel="noopener" aria-disabled="true">Donate</a>
+        <p id="give-processor" class="give-note"></p>
+      </form>
+    </div>
+    <div>
+      <h3>Season fundraising goal</h3>
+      <div id="fund-progress" class="fund"><p class="loading">Loading…</p></div>
+      <p class="card__meta" id="tax-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="ways-title">
+  <div class="container">
+    <div class="section-head"><span class="accent-bar" aria-hidden="true"></span><h2 id="ways-title">Other ways to give</h2><p>Scan a code with your phone camera or tap a link. This site never takes payments itself.</p></div>
+    <ul id="pay-options" class="grid pay-options list-plain"></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="alloc-title">
+  <div class="container">
+    <div class="section-head"><span class="accent-bar" aria-hidden="true"></span><h2 id="alloc-title">Where your money goes</h2></div>
+    <ul id="allocation" class="grid grid--4 list-plain"></ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="sponsor" aria-labelledby="sponsor-title">
+  <div class="container">
+    <div class="section-head section-head--row"><div><span class="accent-bar" aria-hidden="true"></span><h2 id="sponsor-title">Sponsor the team</h2><p>Put your business in front of students, families, and nearly 60 years of alumni. Every package directly funds players.</p></div><a id="sponsor-email" class="button" href="mailto:team@example.com">Email us about sponsoring</a></div>
+    <ul id="sponsor-packages" class="grid grid--3 list-plain"></ul>
+    <h3>Current sponsors</h3>
+    <ul id="donate-sponsors" class="sponsor-list"></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="donate-faq-title">
+  <div class="container">
+    <div class="section-head"><span class="accent-bar" aria-hidden="true"></span><h2 id="donate-faq-title">Giving questions</h2></div>
+    <div class="faq">
+      <details><summary>Is my gift tax-deductible?</summary><p>It depends on how you give. See the note under the fundraising goal, or email us and the treasurer will confirm.</p></details>
+      <details><summary>Can I support the men's or women's team specifically?</summary><p>Yes. Add a note with your gift saying which team, and the treasurer will direct it there.</p></details>
+      <details><summary>Does my employer match gifts?</summary><p>Many employers match gifts to UC Santa Cruz. Check with your HR department and ask us for the details you'll need.</p></details>
+      <details><summary>Can I help without giving money?</summary><p>Absolutely. Come to home matches, share our posts, offer a ride to an away game, or <a href="#sponsor">introduce us to a business</a> that might sponsor the team.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <section class="sponsor-strip" aria-labelledby="footer-sponsors-title">
+      <h2 id="footer-sponsors-title">Thank you to our sponsors</h2>
+      <ul class="sponsor-list" id="footer-sponsors"></ul>
+      <p class="sponsor-strip__cta"><a href="donate.html#sponsor">Become a sponsor</a></p>
+    </section>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/optimized/ucsc-rfc-crest-192.png" width="130" height="192" alt="UCSC RFC crest, established 1967" loading="lazy">
+        <p>Student-run rugby at UC Santa Cruz since 1967. Men's and women's teams, all experience levels welcome.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul class="list-plain">
+          <li><a href="about.html#join">Join the team</a></li>
+          <li><a href="schedule.html">Schedule and results</a></li>
+          <li><a href="history.html">History and titles</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="visit.html">Directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="list-plain">
+          <li><a href="mailto:team@example.com" data-site-email>team@example.com</a></li>
+          <li><a href="https://www.slugrugby.com/" target="_blank" rel="noopener">Alumni: Black &amp; Gold Society alumni site<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div id="footer-social">
+        <h2>Follow us</h2>
+        <ul class="list-plain social social--footer"><li><a href="https://www.instagram.com/ucscmensrugby/" target="_blank" rel="noopener" class="social__link social__link--instagram"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></span><span class="social__text"><span class="social__label">Men&#x27;s rugby on Instagram</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/ucscwomensrugby/" target="_blank" rel="noopener" class="social__link social__link--instagram"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></span><span class="social__text"><span class="social__label">Women&#x27;s rugby on Instagram</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/groups/130515466974152/" target="_blank" rel="noopener" class="social__link social__link--facebook"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></span><span class="social__text"><span class="social__label">Men&#x27;s rugby on Facebook</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/groups/22906861513/" target="_blank" rel="noopener" class="social__link social__link--facebook"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></span><span class="social__text"><span class="social__label">Alumni on Facebook</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/groups/13381035/" target="_blank" rel="noopener" class="social__link social__link--linkedin"><span class="icon social__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></span><span class="social__text"><span class="social__label">Alumni on LinkedIn</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <p>UC Santa Cruz Rugby is a student-run club sports program. It is not a varsity program of, and is not endorsed by, the University of California, Santa Cruz. [CONFIRM wording with UC Santa Cruz Club Sports.]</p>
+      <p>© <span data-year>2026</span> UC Santa Cruz Rugby Football Club</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

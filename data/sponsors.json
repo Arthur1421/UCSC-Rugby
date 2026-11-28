@@ -1,0 +1,36 @@
+{
+  "sponsors": [
+    { "name": "Sample Sponsor Co.", "tier": "Gold", "url": "", "logo": "" },
+    { "name": "Sample Café", "tier": "Blue", "url": "", "logo": "" },
+    { "name": "Sample Physical Therapy", "tier": "Blue", "url": "", "logo": "" }
+  ],
+  "packages": [
+    {
+      "name": "Gold",
+      "amount": 2500,
+      "perks": [
+        "Logo on training kit [CONFIRM]",
+        "Logo in the website footer and on home match banners",
+        "Thank-you posts on club social media",
+        "Two tickets to the end-of-season banquet"
+      ]
+    },
+    {
+      "name": "Blue",
+      "amount": 1000,
+      "perks": [
+        "Logo in the website footer",
+        "Thank-you post on club social media",
+        "Name on the season program"
+      ]
+    },
+    {
+      "name": "Supporter",
+      "amount": 250,
+      "perks": [
+        "Name in the website sponsor list",
+        "A signed team photo"
+      ]
+    }
+  ]
+}
