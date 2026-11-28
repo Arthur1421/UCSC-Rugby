@@ -256,6 +256,36 @@ main:focus { outline: none; }
   border: 4px solid var(--ucsc-gold);
 }
 
+/* Looping mascot animations with a pause button */
+.anim { position: relative; margin: 0; }
+.anim img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+.section--gold .anim img { border: 4px solid var(--ucsc-blue); }
+.anim-toggle {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgba(0, 30, 60, 0.85);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.anim-toggle:hover { background: var(--ucsc-blue); }
+.anim-toggle:focus-visible { outline: 3px solid var(--ucsc-gold); outline-offset: 2px; }
+.page-hero--split .anim img { border: 4px solid var(--ucsc-gold); }
+
 /* --------------------------------------------------------------------------
    3. Section helpers
    -------------------------------------------------------------------------- */

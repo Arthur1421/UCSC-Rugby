@@ -64,11 +64,20 @@ if (location.protocol === 'file:') {
 <main id="main" tabindex="-1">
 <noscript><div class="container"><p class="notice">Schedules, rosters, and photos on this page need JavaScript. Please turn it on to see them.</p></div></noscript>
 
-<section class="page-hero">
+<section class="page-hero page-hero--split">
   <div class="container">
-    <p class="eyebrow"><span id="season-label">2026–27</span> season</p>
-    <h1>Schedule and results</h1>
-    <p>Every match, tournament, and camp for the men's and women's sides. Home matches are free to watch.</p>
+    <div>
+      <p class="eyebrow"><span id="season-label">2026–27</span> season</p>
+      <h1>Schedule and results</h1>
+      <p>Every match, tournament, and camp for the men's and women's sides, rain or shine. Home matches are free to watch.</p>
+    </div>
+    <figure class="anim" data-anim data-anim-src="res/optimized/mascot-rain.webp" data-still="res/optimized/mascot-rain-still.jpg">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="res/optimized/mascot-rain-still.jpg">
+        <img src="res/optimized/mascot-rain.webp" width="640" height="360" alt="Animated cartoon of the Banana Slug mascot in a black-and-gold striped rugby jersey, charging through the mud in a rainy, floodlit stadium" loading="eager" decoding="async">
+      </picture>
+      <button type="button" class="anim-toggle" hidden>Pause animation</button>
+    </figure>
   </div>
 </section>
 

@@ -150,11 +150,18 @@ if (location.protocol === 'file:') {
     <div>
       <h2 id="join-title">No experience? No problem.</h2>
       <p class="lead">Most of our players had never played rugby before college. Come to a practice and give it a try. We'll teach you everything, including how to tackle safely.</p>
+      <div class="button-row">
+        <a class="button" href="about.html#join">Join the team</a>
+        <a class="button button--outline" href="visit.html">Find the field</a>
+      </div>
     </div>
-    <div class="button-row">
-      <a class="button" href="about.html#join">Join the team</a>
-      <a class="button button--outline" href="visit.html">Find the field</a>
-    </div>
+    <figure class="anim" data-anim data-anim-src="res/optimized/mascot-coast.webp" data-still="res/optimized/mascot-coast-still.jpg">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="res/optimized/mascot-coast-still.jpg">
+        <img src="res/optimized/mascot-coast.webp" width="640" height="360" alt="Animated cartoon of the Banana Slug mascot in a black-and-gold striped rugby jersey, charging with the ball across a clifftop field by the ocean" loading="lazy" decoding="async">
+      </picture>
+      <button type="button" class="anim-toggle" hidden>Pause animation</button>
+    </figure>
   </div>
 </section>
 

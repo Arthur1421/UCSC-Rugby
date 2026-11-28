@@ -65,12 +65,35 @@ async function initFooterSponsors() {
   }
 }
 
+// Looping animations get a pause button (WCAG 2.2.2). People who ask for
+// reduced motion start on a still frame and can choose to play it.
+function initAnimations() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-anim]').forEach((fig) => {
+    const img = fig.querySelector('img');
+    const btn = fig.querySelector('.anim-toggle');
+    if (!img || !btn) return;
+    fig.querySelectorAll('source').forEach((s) => s.remove()); // JS controls the frame from here on
+    const set = (playing) => {
+      img.src = playing ? fig.dataset.animSrc : fig.dataset.still;
+      btn.textContent = playing ? 'Pause animation' : 'Play animation';
+      btn.setAttribute('aria-pressed', String(!playing));
+      fig.classList.toggle('is-paused', !playing);
+    };
+    let playing = !reduce;
+    set(playing);
+    btn.hidden = false;
+    btn.addEventListener('click', () => { playing = !playing; set(playing); });
+  });
+}
+
 function initYear() {
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 }
 
 initNav();
 initYear();
+initAnimations();
 initFooterSponsors();
 getJSON('data/site.json')
   .then((site) => {
