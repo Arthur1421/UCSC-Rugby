@@ -7,7 +7,7 @@
   // relative links at the site root (/<repo>/ on github.io, / elsewhere).
   (function () {
     var parts = location.pathname.split('/');
-    var root = location.hostname.slice(-10) === 'github.io' && parts.length > 2 ? '/' + parts[1] + '/' : '/';
+    var root = /\.github\.io$/.test(location.hostname) && parts.length > 2 ? '/' + parts[1] + '/' : '/';
     document.write('<base href="' + root + '">');
   })();
 </script>
